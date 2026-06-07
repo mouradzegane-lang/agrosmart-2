@@ -1,0 +1,1148 @@
+cat > /mnt/user-data/outputs/agrosmart_bilingue.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" id="htmlRoot">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AgroSmart — تطبيق الزراعة الذكي</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/tabler-icons.min.css" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg-primary: #ffffff; --bg-secondary: #f5f5f0; --bg-tertiary: #eeede8;
+    --text-primary: #1a1a18; --text-secondary: #6b6b66;
+    --border: rgba(0,0,0,0.12); --border-md: rgba(0,0,0,0.22);
+    --radius-md: 8px; --radius-lg: 12px;
+    --green: #3B6D11; --green-light: #EAF3DE; --green-mid: #639922; --green-dark: #27500A;
+    --amber: #BA7517; --amber-light: #FAEEDA; --amber-mid: #EF9F27;
+    --teal: #0F6E56; --teal-light: #E1F5EE; --teal-mid: #1D9E75;
+    --coral: #993C1D; --coral-light: #FAECE7;
+    --red-light: #FCEBEB; --red: #A32D2D;
+    --font: 'Segoe UI', system-ui, sans-serif;
+    --font-ar: 'Segoe UI', 'Cairo', 'Tahoma', 'Arabic Typesetting', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-primary:#1e1e1c; --bg-secondary:#272724; --bg-tertiary:#2e2e2b;
+      --text-primary:#f0efeb; --text-secondary:#9a9994;
+      --border:rgba(255,255,255,0.10); --border-md:rgba(255,255,255,0.20);
+      --green-light:#1a2e0a; --green-dark:#c0dd97;
+      --amber-light:#2e1e04; --teal-light:#052e22;
+      --coral-light:#2e100a; --red-light:#2e0a0a;
+    }
+  }
+
+  /* RTL SUPPORT */
+  [dir="rtl"] { font-family: var(--font-ar); }
+  [dir="rtl"] .nav-bar { direction: rtl; }
+  [dir="rtl"] .detail-header { direction: rtl; }
+  [dir="rtl"] .info-row { direction: rtl; }
+  [dir="rtl"] .mini-tabs { direction: rtl; }
+  [dir="rtl"] .chat-box { direction: rtl; }
+  [dir="rtl"] .msg.user { flex-direction: row; }
+  [dir="rtl"] .msg:not(.user) { flex-direction: row-reverse; }
+  [dir="rtl"] .msg-bubble { text-align: right; }
+  [dir="rtl"] .msg.user .msg-bubble { background: var(--green-light); color: var(--green-dark); }
+  [dir="rtl"] .chat-form { flex-direction: row-reverse; }
+  [dir="rtl"] .post-header { direction: rtl; }
+  [dir="rtl"] .post-tags { direction: rtl; }
+  [dir="rtl"] .post-actions { direction: rtl; }
+  [dir="rtl"] .tl-item { padding-right: 28px; padding-left: 0; }
+  [dir="rtl"] .timeline { padding-left: 0; padding-right: 28px; }
+  [dir="rtl"] .timeline::before { left: auto; right: 8px; }
+  [dir="rtl"] .tl-dot { left: auto; right: -24px; }
+  [dir="rtl"] .quick-btns { direction: rtl; }
+  [dir="rtl"] .stats-grid { direction: rtl; }
+  [dir="rtl"] .quick-grid { direction: rtl; }
+  [dir="rtl"] .hero { text-align: right; }
+  [dir="rtl"] .hero-badge { flex-direction: row-reverse; }
+  [dir="rtl"] .section-title { flex-direction: row-reverse; }
+  [dir="rtl"] .app-header { flex-direction: row-reverse; }
+  [dir="rtl"] .header-badge { margin-left: 0; margin-right: auto; }
+  [dir="rtl"] .alert-title { flex-direction: row-reverse; }
+  [dir="rtl"] .alert-card { flex-direction: row-reverse; }
+  [dir="rtl"] .meteo-main { flex-direction: row-reverse; }
+  [dir="rtl"] .new-post-form { text-align: right; }
+  [dir="rtl"] .form-input { text-align: right; direction: rtl; }
+  [dir="rtl"] .chat-textarea { text-align: right; direction: rtl; }
+  [dir="rtl"] .api-key-form { flex-direction: row-reverse; }
+  [dir="rtl"] .gestion-card { text-align: right; }
+  [dir="rtl"] .culture-card { direction: rtl; }
+
+  body { font-family: var(--font); background: var(--bg-tertiary); color: var(--text-primary); min-height: 100vh; }
+  .app-wrapper { max-width: 960px; margin: 0 auto; padding: 16px; }
+
+  /* HEADER */
+  .app-header {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--bg-primary); border-radius: var(--radius-lg);
+    padding: 14px 20px; margin-bottom: 12px; border: 0.5px solid var(--border);
+  }
+  .logo-box { width: 40px; height: 40px; background: var(--green-mid); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .app-title { font-size: 18px; font-weight: 600; }
+  .app-subtitle { font-size: 12px; color: var(--text-secondary); }
+  .header-badge { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; background: var(--green-light); color: var(--green); font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 20px; border: 0.5px solid #C0DD97; }
+
+  /* LANG SWITCHER */
+  .lang-switcher { display: flex; gap: 4px; background: var(--bg-secondary); border-radius: 20px; padding: 3px; border: 0.5px solid var(--border); flex-shrink: 0; }
+  .lang-btn { padding: 4px 12px; border-radius: 16px; border: none; background: transparent; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--text-secondary); transition: all 0.15s; font-family: var(--font-ar); }
+  .lang-btn.active { background: var(--green-mid); color: white; }
+  .lang-btn:hover:not(.active) { background: var(--bg-primary); }
+
+  /* NAV */
+  .nav-bar { display: flex; gap: 4px; background: var(--bg-primary); border-radius: var(--radius-lg); padding: 8px; margin-bottom: 16px; border: 0.5px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-btn { display: flex; align-items: center; gap: 6px; padding: 8px 14px; border: none; background: transparent; color: var(--text-secondary); cursor: pointer; font-size: 13px; border-radius: var(--radius-md); white-space: nowrap; transition: all 0.15s; font-family: inherit; }
+  .nav-btn:hover { background: var(--bg-secondary); color: var(--text-primary); }
+  .nav-btn.active { background: var(--green-light); color: var(--green-mid); font-weight: 600; border: 0.5px solid #C0DD97; }
+
+  /* PAGES */
+  .page { display: none; } .page.active { display: block; }
+
+  /* CARD */
+  .card { background: var(--bg-primary); border-radius: var(--radius-lg); border: 0.5px solid var(--border); padding: 20px; margin-bottom: 14px; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, var(--green-light) 0%, var(--teal-light) 100%); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 14px; border: 0.5px solid #C0DD97; position: relative; overflow: hidden; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--green-mid); color: #fff; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; margin-bottom: 10px; }
+  .hero h1 { font-size: 22px; font-weight: 600; color: var(--green-dark); margin-bottom: 6px; }
+  .hero p { font-size: 14px; color: var(--green); }
+  .hero-deco { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); font-size: 72px; opacity: 0.12; }
+  [dir="rtl"] .hero-deco { right: auto; left: 24px; }
+
+  /* STATS */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px,1fr)); gap: 10px; margin-bottom: 14px; }
+  .stat-card { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 14px; text-align: center; }
+  .stat-num { font-size: 24px; font-weight: 600; } .stat-label { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
+
+  /* QUICK ACCESS */
+  .quick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px,1fr)); gap: 10px; margin-bottom: 14px; }
+  .quick-card { border-radius: var(--radius-lg); padding: 14px; cursor: pointer; text-align: center; border: 0.5px solid; transition: transform 0.15s; }
+  .quick-card:hover { transform: translateY(-2px); }
+  .quick-card-icon { font-size: 26px; margin-bottom: 6px; }
+  .quick-card-title { font-size: 13px; font-weight: 600; } .quick-card-sub { font-size: 11px; margin-top: 2px; }
+
+  /* ALERT */
+  .alert-banner { background: var(--amber-light); border-radius: var(--radius-lg); padding: 14px; border: 0.5px solid #FAC775; margin-bottom: 14px; }
+  .alert-title { font-size: 13px; font-weight: 600; color: var(--amber); display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .alert-body { font-size: 12px; color: #633806; line-height: 1.5; }
+
+  /* SECTION TITLE */
+  .section-title { font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .section-title i { color: var(--green-mid); }
+
+  /* CULTURES */
+  .search-bar { display: flex; gap: 8px; margin-bottom: 14px; }
+  .search-input { flex: 1; padding: 10px 14px; border-radius: var(--radius-md); border: 0.5px solid var(--border-md); background: var(--bg-primary); font-size: 13px; color: var(--text-primary); font-family: inherit; }
+  .search-input:focus { outline: none; border-color: var(--green-mid); }
+  .culture-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px,1fr)); gap: 10px; margin-bottom: 14px; }
+  .culture-card { background: var(--bg-primary); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 14px; cursor: pointer; text-align: center; transition: all 0.15s; }
+  .culture-card:hover, .culture-card.active { border-color: var(--green-mid); background: var(--green-light); transform: translateY(-1px); }
+  .cult-emoji { font-size: 28px; margin-bottom: 6px; display: block; }
+  .cult-name { font-size: 13px; font-weight: 600; } .cult-type { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+  /* DETAIL */
+  .detail-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .detail-emoji { font-size: 36px; } .detail-title { font-size: 17px; font-weight: 600; } .detail-subtitle { font-size: 12px; color: var(--text-secondary); }
+  .mini-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tab-mini { padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; cursor: pointer; border: 0.5px solid var(--border); background: transparent; color: var(--text-secondary); transition: all 0.15s; font-family: inherit; }
+  .tab-mini:hover { background: var(--bg-secondary); }
+  .tab-mini.active { background: var(--green-mid); color: #fff; border-color: var(--green-mid); }
+
+  /* INFO ROWS */
+  .info-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 0.5px solid var(--border); font-size: 13px; }
+  .info-row:last-child { border-bottom: none; }
+  .info-label { color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+  .info-value { font-weight: 600; color: var(--text-primary); }
+
+  /* BADGES */
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 12px; }
+  .badge-green { background: var(--green-light); color: var(--green); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+  .badge-red { background: var(--red-light); color: var(--red); }
+  .badge-teal { background: var(--teal-light); color: var(--teal); }
+  .badge-coral { background: var(--coral-light); color: var(--coral); }
+
+  /* PROBLEMES */
+  .problem-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px,1fr)); gap: 10px; }
+  .problem-card { background: var(--bg-primary); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 14px; cursor: pointer; transition: all 0.15s; }
+  .problem-card:hover { border-color: var(--amber-mid); background: var(--amber-light); }
+  .prob-icon { font-size: 24px; margin-bottom: 8px; } .prob-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; } .prob-desc { font-size: 11px; color: var(--text-secondary); }
+  .sev-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+  .sev-high { background: #E24B4A; } .sev-med { background: #EF9F27; } .sev-low { background: var(--green-mid); }
+
+  /* IA CHAT */
+  .quick-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .quick-q-btn { padding: 6px 12px; font-size: 12px; background: var(--bg-secondary); border: 0.5px solid var(--border); border-radius: 20px; cursor: pointer; color: var(--text-secondary); transition: all 0.15s; font-family: inherit; }
+  .quick-q-btn:hover { background: var(--green-light); color: var(--green); border-color: var(--green-mid); }
+  .chat-box { display: flex; flex-direction: column; gap: 12px; max-height: 420px; overflow-y: auto; margin-bottom: 14px; padding-right: 4px; }
+  .chat-box::-webkit-scrollbar { width: 4px; }
+  .chat-box::-webkit-scrollbar-thumb { background: var(--border-md); border-radius: 2px; }
+  .msg { display: flex; gap: 10px; }
+  .msg.user { flex-direction: row-reverse; }
+  .msg-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .msg-avatar.ai { background: var(--green-light); color: var(--green); }
+  .msg-avatar.user-av { background: var(--amber-light); color: var(--amber); }
+  .msg-bubble { max-width: 82%; padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.7; background: var(--bg-secondary); color: var(--text-primary); }
+  .msg.user .msg-bubble { background: var(--green-light); color: var(--green-dark); }
+  .chat-form { display: flex; gap: 8px; }
+  .chat-textarea { flex: 1; padding: 10px 14px; border-radius: 20px; border: 0.5px solid var(--border-md); background: var(--bg-primary); font-size: 13px; color: var(--text-primary); font-family: inherit; resize: none; height: 42px; line-height: 1.4; }
+  .chat-textarea:focus { outline: none; border-color: var(--green-mid); }
+  .send-btn { padding: 10px 18px; background: var(--green-mid); color: #fff; border: none; border-radius: 20px; cursor: pointer; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; transition: background 0.15s; font-family: inherit; }
+  .send-btn:hover { background: var(--green); } .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .loading-dot { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); }
+  .spinner { width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--green-mid); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* METEO */
+  .meteo-hero { background: linear-gradient(135deg, var(--teal-light) 0%, #d4f0e8 100%); border-radius: var(--radius-lg); padding: 22px; margin-bottom: 14px; border: 0.5px solid #9FE1CB; }
+  .meteo-main { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+  .meteo-temp { font-size: 52px; font-weight: 300; color: #085041; }
+  .meteo-desc h3 { font-size: 16px; font-weight: 600; color: #085041; } .meteo-desc p { font-size: 13px; color: var(--teal); }
+  .meteo-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+  .meteo-stat { background: #ffffffcc; border-radius: 8px; padding: 8px; text-align: center; }
+  .meteo-stat-val { font-size: 15px; font-weight: 600; color: #085041; } .meteo-stat-lbl { font-size: 11px; color: var(--teal); }
+  .forecast { display: grid; grid-template-columns: repeat(5,1fr); gap: 8px; margin-top: 12px; }
+  .fc-day { background: #ffffffcc; border-radius: 8px; padding: 8px; text-align: center; }
+  .fc-name { font-size: 11px; color: var(--teal); } .fc-icon { font-size: 20px; margin: 4px 0; } .fc-temp { font-size: 13px; font-weight: 600; color: #085041; }
+  .alert-card { background: var(--bg-primary); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 12px; margin-bottom: 8px; display: flex; gap: 12px; align-items: flex-start; }
+  .alert-card-icon { font-size: 20px; margin-top: 2px; flex-shrink: 0; }
+  .alert-card-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; } .alert-card-body { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+  /* ITINERAIRE */
+  .culture-select { padding: 10px 14px; border: 0.5px solid var(--border-md); border-radius: var(--radius-md); font-size: 13px; color: var(--text-primary); background: var(--bg-primary); font-family: inherit; width: 100%; margin-bottom: 14px; }
+  .culture-select:focus { outline: none; border-color: var(--green-mid); }
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 8px; top: 4px; bottom: 4px; width: 1.5px; background: var(--border-md); }
+  .tl-item { position: relative; margin-bottom: 20px; }
+  .tl-dot { position: absolute; left: -24px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--green-mid); border: 2.5px solid var(--bg-primary); box-shadow: 0 0 0 2px var(--green-mid); }
+  .tl-month { font-size: 12px; color: var(--green-mid); font-weight: 600; margin-bottom: 4px; }
+  .tl-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; } .tl-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+  /* GESTION */
+  .gestion-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px,1fr)); gap: 10px; margin-bottom: 14px; }
+  .gestion-card { background: var(--bg-primary); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 16px; cursor: pointer; transition: all 0.15s; }
+  .gestion-card:hover { border-color: var(--green-mid); transform: translateY(-1px); }
+  .gestion-icon { font-size: 26px; color: var(--green-mid); margin-bottom: 8px; }
+  .gestion-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; } .gestion-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
+
+  /* FORUM */
+  .forum-post { background: var(--bg-primary); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 10px; }
+  .post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .post-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
+  .post-author { font-size: 13px; font-weight: 600; } .post-time { font-size: 11px; color: var(--text-secondary); }
+  .post-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .post-body { font-size: 13px; line-height: 1.6; margin-bottom: 10px; }
+  .post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .post-tag { font-size: 11px; background: var(--green-light); color: var(--green); padding: 2px 8px; border-radius: 10px; }
+  .post-actions { display: flex; gap: 8px; }
+  .post-action { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-secondary); cursor: pointer; padding: 5px 10px; border-radius: var(--radius-md); border: 0.5px solid var(--border); background: transparent; transition: all 0.15s; font-family: inherit; }
+  .post-action:hover { background: var(--bg-secondary); color: var(--text-primary); }
+  .new-post-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; background: var(--green-mid); color: #fff; border: none; border-radius: var(--radius-md); cursor: pointer; font-size: 13px; font-weight: 600; margin-bottom: 14px; transition: background 0.15s; font-family: inherit; }
+  .new-post-btn:hover { background: var(--green); }
+  .new-post-form { background: var(--bg-secondary); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 14px; display: none; }
+  .new-post-form.open { display: block; }
+  .form-input { width: 100%; padding: 8px 12px; border: 0.5px solid var(--border-md); border-radius: var(--radius-md); font-size: 13px; font-family: inherit; background: var(--bg-primary); color: var(--text-primary); margin-bottom: 8px; }
+  .form-input:focus { outline: none; border-color: var(--green-mid); }
+  textarea.form-input { resize: vertical; min-height: 80px; }
+
+  /* BUTTONS */
+  .btn-ai { padding: 7px 14px; background: var(--green-light); color: var(--green); border: 0.5px solid #C0DD97; border-radius: 20px; cursor: pointer; font-size: 12px; font-family: inherit; transition: all 0.15s; }
+  .btn-ai:hover { background: #d0e8a8; }
+  .btn-primary { padding: 8px 16px; background: var(--green-mid); color: #fff; border: none; border-radius: var(--radius-md); cursor: pointer; font-size: 13px; font-weight: 600; font-family: inherit; transition: background 0.15s; }
+  .btn-primary:hover { background: var(--green); }
+  .btn-secondary { padding: 8px 16px; background: transparent; color: var(--text-secondary); border: 0.5px solid var(--border-md); border-radius: var(--radius-md); cursor: pointer; font-size: 13px; font-family: inherit; transition: all 0.15s; }
+  .btn-secondary:hover { background: var(--bg-secondary); }
+
+  /* API NOTICE */
+  .api-notice { background: var(--amber-light); border: 0.5px solid #FAC775; border-radius: var(--radius-lg); padding: 14px; margin-bottom: 14px; font-size: 13px; color: #633806; display: none; }
+  .api-notice.show { display: block; }
+  .api-key-form { display: flex; gap: 8px; margin-top: 10px; }
+  .api-key-input { flex: 1; padding: 8px 12px; border: 0.5px solid var(--border-md); border-radius: var(--radius-md); font-size: 13px; font-family: inherit; background: var(--bg-primary); color: var(--text-primary); }
+  .api-key-input:focus { outline: none; border-color: var(--amber-mid); }
+
+  @media (max-width: 600px) {
+    .app-wrapper { padding: 8px; }
+    .stats-grid { grid-template-columns: repeat(2,1fr); }
+    .meteo-stats { grid-template-columns: repeat(2,1fr); }
+    .hero h1 { font-size: 18px; }
+    .hero-deco { display: none; }
+    .lang-btn { padding: 4px 8px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+<div class="app-wrapper">
+
+  <!-- HEADER -->
+  <div class="app-header">
+    <div class="logo-box">🌿</div>
+    <div style="flex:1;">
+      <div class="app-title">AgroSmart</div>
+      <div class="app-subtitle" id="hdrSub">Votre assistant agricole intelligent</div>
+    </div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" id="btnFr" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" id="btnAr" onclick="setLang('ar')">عربي</button>
+    </div>
+    <div class="header-badge"><i class="ti ti-leaf"></i> <span id="badgeSeason">Été 2026</span></div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav-bar" id="navBar">
+    <button class="nav-btn active" onclick="showPage('accueil')"><i class="ti ti-home"></i> <span class="t" data-fr="Accueil" data-ar="الرئيسية">Accueil</span></button>
+    <button class="nav-btn" onclick="showPage('cultures')"><i class="ti ti-plant"></i> <span class="t" data-fr="Cultures" data-ar="المحاصيل">Cultures</span></button>
+    <button class="nav-btn" onclick="showPage('problemes')"><i class="ti ti-bug"></i> <span class="t" data-fr="Maladies" data-ar="الأمراض">Maladies</span></button>
+    <button class="nav-btn" onclick="showPage('conseil')"><i class="ti ti-robot"></i> <span class="t" data-fr="Conseil IA" data-ar="مستشار ذكي">Conseil IA</span></button>
+    <button class="nav-btn" onclick="showPage('meteo')"><i class="ti ti-cloud"></i> <span class="t" data-fr="Météo" data-ar="الطقس">Météo</span></button>
+    <button class="nav-btn" onclick="showPage('itineraire')"><i class="ti ti-route"></i> <span class="t" data-fr="Itinéraire" data-ar="الجدول الزراعي">Itinéraire</span></button>
+    <button class="nav-btn" onclick="showPage('gestion')"><i class="ti ti-chart-bar"></i> <span class="t" data-fr="Gestion" data-ar="إدارة المستثمرة">Gestion</span></button>
+    <button class="nav-btn" onclick="showPage('forum')"><i class="ti ti-messages"></i> <span class="t" data-fr="Forum" data-ar="المنتدى">Forum</span></button>
+  </nav>
+
+  <main>
+
+  <!-- ======================== ACCUEIL ======================== -->
+  <div id="page-accueil" class="page active">
+    <div class="hero">
+      <div class="hero-badge"><i class="ti ti-sun"></i> <span class="t" data-fr="Saison active" data-ar="موسم نشط">Saison active</span></div>
+      <h1 id="heroTitle">Bonjour, Agriculteur 👋</h1>
+      <p id="heroDesc">Tableau de bord agricole — cultures, maladies, irrigation, conseil IA et gestion d'exploitation.</p>
+      <div class="hero-deco">🌾</div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num" style="color:var(--green-mid)">24</div><div class="stat-label"><span class="t" data-fr="Cultures" data-ar="محصول">Cultures</span></div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--amber)">180+</div><div class="stat-label"><span class="t" data-fr="Maladies répertoriées" data-ar="أمراض مُصنَّفة">Maladies répertoriées</span></div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--teal)">350+</div><div class="stat-label"><span class="t" data-fr="Produits phytosanitaires" data-ar="منتج نباتي">Produits phytosanitaires</span></div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--coral)">1.2k</div><div class="stat-label"><span class="t" data-fr="Posts forum" data-ar="مشاركة في المنتدى">Posts forum</span></div></div>
+    </div>
+    <div class="section-title"><i class="ti ti-bolt"></i> <span class="t" data-fr="Accès rapide" data-ar="وصول سريع">Accès rapide</span></div>
+    <div class="quick-grid">
+      <div class="quick-card" style="background:var(--green-light);border-color:#C0DD97;" onclick="showPage('conseil')">
+        <div class="quick-card-icon">🤖</div>
+        <div class="quick-card-title" style="color:var(--green);"><span class="t" data-fr="Conseil IA" data-ar="نصيحة ذكاء اصطناعي">Conseil IA</span></div>
+        <div class="quick-card-sub" style="color:var(--green-mid);"><span class="t" data-fr="Posez une question" data-ar="اطرح سؤالاً">Posez une question</span></div>
+      </div>
+      <div class="quick-card" style="background:var(--amber-light);border-color:#FAC775;" onclick="showPage('problemes')">
+        <div class="quick-card-icon">🔬</div>
+        <div class="quick-card-title" style="color:var(--amber);"><span class="t" data-fr="Diagnostic" data-ar="تشخيص">Diagnostic</span></div>
+        <div class="quick-card-sub" style="color:var(--amber-mid);"><span class="t" data-fr="Maladie ou ravageur" data-ar="مرض أو آفة">Maladie ou ravageur</span></div>
+      </div>
+      <div class="quick-card" style="background:var(--teal-light);border-color:#9FE1CB;" onclick="showPage('meteo')">
+        <div class="quick-card-icon">🌤️</div>
+        <div class="quick-card-title" style="color:var(--teal);"><span class="t" data-fr="Météo" data-ar="الطقس">Météo</span></div>
+        <div class="quick-card-sub" style="color:var(--teal-mid);"><span class="t" data-fr="Prévisions locales" data-ar="توقعات محلية">Prévisions locales</span></div>
+      </div>
+      <div class="quick-card" style="background:#FBEAF0;border-color:#F4C0D1;" onclick="showPage('forum')">
+        <div class="quick-card-icon">💬</div>
+        <div class="quick-card-title" style="color:#993556;"><span class="t" data-fr="Forum" data-ar="المنتدى">Forum</span></div>
+        <div class="quick-card-sub" style="color:#D4537E;"><span class="t" data-fr="Communauté" data-ar="مجتمع الفلاحين">Communauté</span></div>
+      </div>
+    </div>
+    <div class="alert-banner">
+      <div class="alert-title"><i class="ti ti-alert-triangle"></i> <span class="t" data-fr="Alerte phytosanitaire de saison" data-ar="تنبيه صحة نباتية موسمي">Alerte phytosanitaire de saison</span></div>
+      <div class="alert-body">
+        <span class="t" data-fr="Risque élevé de mildiou sur vigne et tomate en raison des précipitations récentes. Appliquer un traitement préventif à base de cuivre ou mancozèbe avant les prochaines pluies." data-ar="خطر مرتفع من البياض الزغبي على الكرمة والطماطم بسبب الأمطار الأخيرة. يُنصح بتطبيق علاج وقائي بالنحاس أو المانكوزيب قبل الأمطار القادمة.">
+          Risque élevé de mildiou sur vigne et tomate en raison des précipitations récentes.
+        </span>
+      </div>
+      <button class="btn-ai" style="margin-top:10px;" onclick="showPage('conseil');setTimeout(()=>{document.getElementById('chatInput').value=LANG==='fr'?'Quel traitement préventif contre le mildiou avant les pluies ?':'ما هو العلاج الوقائي لمرض البياض الزغبي قبل هطول الأمطار؟';sendMessage();},200)">
+        <span class="t" data-fr="Voir les solutions IA →" data-ar="الحلول الذكية ←">Voir les solutions IA →</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================== CULTURES ======================== -->
+  <div id="page-cultures" class="page">
+    <div class="search-bar">
+      <input class="search-input" id="searchCulture" oninput="filterCultures()" />
+    </div>
+    <div class="section-title"><i class="ti ti-plant-2"></i> <span class="t" data-fr="Toutes les cultures" data-ar="جميع المحاصيل">Toutes les cultures</span></div>
+    <div class="culture-grid" id="cultureGrid"></div>
+    <div id="cultureDetail"></div>
+  </div>
+
+  <!-- ======================== MALADIES ======================== -->
+  <div id="page-problemes" class="page">
+    <div class="section-title"><i class="ti ti-bug"></i> <span class="t" data-fr="Maladies, Ravageurs &amp; Carences" data-ar="الأمراض والآفات والنقص الغذائي">Maladies, Ravageurs &amp; Carences</span></div>
+    <div class="mini-tabs" style="margin-bottom:14px;">
+      <button class="tab-mini active" onclick="filterProblemes('all',this)"><span class="t" data-fr="Tous" data-ar="الكل">Tous</span></button>
+      <button class="tab-mini" onclick="filterProblemes('maladie',this)"><span class="t" data-fr="Maladies fongiques" data-ar="أمراض فطرية">Maladies fongiques</span></button>
+      <button class="tab-mini" onclick="filterProblemes('ravageur',this)"><span class="t" data-fr="Ravageurs" data-ar="الآفات">Ravageurs</span></button>
+      <button class="tab-mini" onclick="filterProblemes('carence',this)"><span class="t" data-fr="Carences" data-ar="نقص غذائي">Carences</span></button>
+    </div>
+    <div class="problem-grid" id="problemeGrid"></div>
+    <div id="problemeDetail" style="margin-top:14px;"></div>
+  </div>
+
+  <!-- ======================== CONSEIL IA ======================== -->
+  <div id="page-conseil" class="page">
+    <div class="api-notice" id="apiNotice">
+      <strong><i class="ti ti-key"></i> <span class="t" data-fr="Clé API Anthropic requise" data-ar="مفتاح API أنثروبيك مطلوب">Clé API Anthropic requise</span></strong>
+      <p style="margin-top:6px;" id="apiNoticeText">Pour utiliser le Conseil IA, entrez votre clé API Anthropic (format : sk-ant-...). Obtenez-la sur <a href="https://console.anthropic.com" target="_blank" style="color:var(--amber);">console.anthropic.com</a>.</p>
+      <div class="api-key-form">
+        <input class="api-key-input" id="apiKeyInput" type="password" placeholder="sk-ant-api..." />
+        <button class="btn-primary" onclick="saveApiKey()"><span class="t" data-fr="Enregistrer" data-ar="حفظ">Enregistrer</span></button>
+      </div>
+    </div>
+    <div class="section-title"><i class="ti ti-robot"></i> <span class="t" data-fr="Conseil IA Agricole" data-ar="المستشار الزراعي الذكي">Conseil IA Agricole</span></div>
+    <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;" id="iaDesc">Posez vos questions sur les cultures, maladies, fertilisation, irrigation, produits phytosanitaires...</p>
+    <div class="quick-btns" id="quickBtnsContainer"></div>
+    <div class="chat-box" id="chatBox">
+      <div class="msg">
+        <div class="msg-avatar ai"><i class="ti ti-leaf"></i></div>
+        <div class="msg-bubble" id="welcomeMsg">Bonjour ! Je suis votre conseiller agronomique IA. Comment puis-je vous aider ?</div>
+      </div>
+    </div>
+    <div class="chat-form">
+      <textarea class="chat-textarea" id="chatInput" onkeydown="handleEnter(event)"></textarea>
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()"><i class="ti ti-send"></i> <span class="t" data-fr="Envoyer" data-ar="إرسال">Envoyer</span></button>
+    </div>
+  </div>
+
+  <!-- ======================== METEO ======================== -->
+  <div id="page-meteo" class="page">
+    <div class="section-title"><i class="ti ti-cloud"></i> <span class="t" data-fr="Météo &amp; Alertes Agricoles" data-ar="الطقس والتنبيهات الزراعية">Météo &amp; Alertes Agricoles</span></div>
+    <div class="meteo-hero">
+      <div class="meteo-main">
+        <div style="font-size:56px;">☀️</div>
+        <div>
+          <div class="meteo-temp">28°C</div>
+          <div class="meteo-desc">
+            <h3><span class="t" data-fr="Ensoleillé — Alger" data-ar="مشمس — الجزائر العاصمة">Ensoleillé — Alger</span></h3>
+            <p><span class="t" data-fr="Humidité 45% · Vent NE 12 km/h" data-ar="رطوبة 45% · رياح شمال شرق 12 كم/س">Humidité 45% · Vent NE 12 km/h</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="meteo-stats">
+        <div class="meteo-stat"><div class="meteo-stat-val">45%</div><div class="meteo-stat-lbl"><span class="t" data-fr="Humidité" data-ar="رطوبة">Humidité</span></div></div>
+        <div class="meteo-stat"><div class="meteo-stat-val">12km/h</div><div class="meteo-stat-lbl"><span class="t" data-fr="Vent" data-ar="الريح">Vent</span></div></div>
+        <div class="meteo-stat"><div class="meteo-stat-val">6.2mm</div><div class="meteo-stat-lbl"><span class="t" data-fr="Pluies 7j" data-ar="أمطار 7 أيام">Pluies 7j</span></div></div>
+        <div class="meteo-stat"><div class="meteo-stat-val">UV 8</div><div class="meteo-stat-lbl"><span class="t" data-fr="Indice UV" data-ar="مؤشر UV">Indice UV</span></div></div>
+      </div>
+      <div class="forecast">
+        <div class="fc-day"><div class="fc-name"><span class="t" data-fr="Jeu" data-ar="خميس">Jeu</span></div><div class="fc-icon">☀️</div><div class="fc-temp">28°</div></div>
+        <div class="fc-day"><div class="fc-name"><span class="t" data-fr="Ven" data-ar="جمعة">Ven</span></div><div class="fc-icon">⛅</div><div class="fc-temp">25°</div></div>
+        <div class="fc-day"><div class="fc-name"><span class="t" data-fr="Sam" data-ar="سبت">Sam</span></div><div class="fc-icon">🌧️</div><div class="fc-temp">19°</div></div>
+        <div class="fc-day"><div class="fc-name"><span class="t" data-fr="Dim" data-ar="أحد">Dim</span></div><div class="fc-icon">🌧️</div><div class="fc-temp">17°</div></div>
+        <div class="fc-day"><div class="fc-name"><span class="t" data-fr="Lun" data-ar="اثنين">Lun</span></div><div class="fc-icon">⛅</div><div class="fc-temp">22°</div></div>
+      </div>
+    </div>
+    <div class="section-title"><i class="ti ti-alert-triangle" style="color:var(--amber)"></i> <span class="t" data-fr="Alertes phytosanitaires liées à la météo" data-ar="تنبيهات صحة نباتية مرتبطة بالطقس">Alertes phytosanitaires</span></div>
+    <div class="alert-card">
+      <div class="alert-card-icon" style="color:#E24B4A;">🌧️</div>
+      <div><div class="alert-card-title"><span class="t" data-fr="Risque mildiou élevé ce week-end" data-ar="خطر مرتفع من البياض الزغبي هذا الأسبوع">Risque mildiou élevé ce week-end</span></div>
+      <div class="alert-card-body"><span class="t" data-fr="Pluies prévues samedi-dimanche. Traiter tomate et vigne de manière préventive (mancozèbe 2.5 kg/ha) avant les pluies." data-ar="أمطار متوقعة السبت والأحد. عالج الطماطم والكرمة وقائياً بالمانكوزيب (2.5 كغ/هكتار) قبل الأمطار.">Pluies prévues samedi-dimanche. Traiter tomate et vigne de manière préventive.</span></div></div>
+    </div>
+    <div class="alert-card">
+      <div class="alert-card-icon" style="color:var(--amber);">☀️</div>
+      <div><div class="alert-card-title"><span class="t" data-fr="Stress hydrique probable semaine prochaine" data-ar="إجهاد مائي محتمل الأسبوع القادم">Stress hydrique probable semaine prochaine</span></div>
+      <div class="alert-card-body"><span class="t" data-fr="Températures > 35°C prévues. Augmenter les apports en eau de 20–30% pour les cultures irriguées." data-ar="درجات حرارة > 35°م متوقعة. زد كميات الري بنسبة 20-30% للمحاصيل المروية.">Températures > 35°C prévues. Augmenter les apports en eau de 20–30%.</span></div></div>
+    </div>
+    <div class="alert-card">
+      <div class="alert-card-icon" style="color:var(--teal);">🍃</div>
+      <div><div class="alert-card-title"><span class="t" data-fr="Fenêtre de traitement favorable — lundi matin" data-ar="نافذة رش مناسبة — صباح الاثنين">Fenêtre de traitement favorable — lundi matin</span></div>
+      <div class="alert-card-body"><span class="t" data-fr="Vent faible (< 5 km/h) prévu lundi 6h–10h. Conditions idéales pour pulvérisation phytosanitaire." data-ar="رياح خفيفة (< 5 كم/س) متوقعة الاثنين من 6 إلى 10 صباحاً. ظروف مثالية للرش.">Vent faible prévu lundi 6h–10h. Conditions idéales pour pulvérisation.</span></div></div>
+    </div>
+    <div class="section-title" style="margin-top:16px;"><i class="ti ti-droplet"></i> <span class="t" data-fr="Bilan hydrique estimé" data-ar="الميزانية المائية المقدَّرة">Bilan hydrique estimé</span></div>
+    <div class="card">
+      <div class="stats-grid" style="margin-bottom:12px;">
+        <div class="stat-card"><div class="stat-num" style="color:var(--teal-mid);">6.2mm</div><div class="stat-label"><span class="t" data-fr="Pluies 7 jours" data-ar="أمطار 7 أيام">Pluies 7 jours</span></div></div>
+        <div class="stat-card"><div class="stat-num" style="color:var(--amber);">8.4mm</div><div class="stat-label"><span class="t" data-fr="ETP / jour" data-ar="تبخر يومي">ETP / jour</span></div></div>
+        <div class="stat-card"><div class="stat-num" style="color:#E24B4A;">-52mm</div><div class="stat-label"><span class="t" data-fr="Déficit hydrique" data-ar="عجز مائي">Déficit hydrique</span></div></div>
+      </div>
+      <p style="font-size:12px;color:var(--text-secondary);"><span class="t" data-fr="Déficit important : irrigation indispensable pour les cultures en pleine production (tomate, maïs, pomme de terre)." data-ar="عجز مهم: الري ضروري للمحاصيل في طور الإنتاج الكامل (طماطم، ذرة، بطاطس).">Déficit important : irrigation indispensable.</span></p>
+    </div>
+  </div>
+
+  <!-- ======================== ITINERAIRE ======================== -->
+  <div id="page-itineraire" class="page">
+    <div class="section-title"><i class="ti ti-route"></i> <span class="t" data-fr="Itinéraire technique par culture" data-ar="الجدول التقني لكل محصول">Itinéraire technique par culture</span></div>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;" id="itinHint">Sélectionnez une culture pour afficher le calendrier cultural complet.</p>
+    <select class="culture-select" id="itinSelect" onchange="showItineraire()">
+      <option value="" class="t" data-fr="-- Choisir une culture --" data-ar="-- اختر محصولاً --">-- Choisir une culture --</option>
+      <option value="ble">🌾 <span class="t" data-fr="Blé dur" data-ar="القمح الصلب">Blé dur</span></option>
+      <option value="tomate">🍅 <span class="t" data-fr="Tomate" data-ar="الطماطم">Tomate</span></option>
+      <option value="mais">🌽 <span class="t" data-fr="Maïs grain" data-ar="الذرة">Maïs grain</span></option>
+      <option value="pomme-de-terre">🥔 <span class="t" data-fr="Pomme de terre" data-ar="البطاطس">Pomme de terre</span></option>
+      <option value="oignon">🧅 <span class="t" data-fr="Oignon" data-ar="البصل">Oignon</span></option>
+      <option value="vigne">🍇 <span class="t" data-fr="Vigne" data-ar="الكرمة">Vigne</span></option>
+      <option value="olivier">🫒 <span class="t" data-fr="Olivier" data-ar="الزيتون">Olivier</span></option>
+      <option value="orge">🌾 <span class="t" data-fr="Orge" data-ar="الشعير">Orge</span></option>
+    </select>
+    <div id="itinContent"></div>
+  </div>
+
+  <!-- ======================== GESTION ======================== -->
+  <div id="page-gestion" class="page">
+    <div class="section-title"><i class="ti ti-chart-pie"></i> <span class="t" data-fr="Gestion de l'exploitation agricole" data-ar="إدارة المستثمرة الفلاحية">Gestion de l'exploitation agricole</span></div>
+    <div class="gestion-grid" id="gestionGrid"></div>
+    <div id="gestionDetail"></div>
+  </div>
+
+  <!-- ======================== FORUM ======================== -->
+  <div id="page-forum" class="page">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+      <div class="section-title" style="margin-bottom:0;"><i class="ti ti-messages"></i> <span class="t" data-fr="Forum agricole communautaire" data-ar="منتدى الفلاحين">Forum agricole communautaire</span></div>
+      <button class="new-post-btn" onclick="toggleNewPost()"><i class="ti ti-plus"></i> <span class="t" data-fr="Nouveau post" data-ar="مشاركة جديدة">Nouveau post</span></button>
+    </div>
+    <div class="new-post-form" id="newPostForm">
+      <div style="font-size:14px;font-weight:600;margin-bottom:12px;"><span class="t" data-fr="Nouvelle question" data-ar="سؤال جديد">Nouvelle question</span></div>
+      <input class="form-input" id="postTitle" />
+      <textarea class="form-input" id="postBody"></textarea>
+      <input class="form-input" id="postTags" />
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <button class="btn-primary" onclick="publishPost()"><span class="t" data-fr="Publier" data-ar="نشر">Publier</span></button>
+        <button class="btn-secondary" onclick="toggleNewPost()"><span class="t" data-fr="Annuler" data-ar="إلغاء">Annuler</span></button>
+      </div>
+    </div>
+    <div class="mini-tabs" style="margin-bottom:14px;" id="forumTabs">
+      <button class="tab-mini active" onclick="filterForum('all',this)"><span class="t" data-fr="Toutes" data-ar="الكل">Toutes</span></button>
+      <button class="tab-mini" onclick="filterForum('maladie',this)"><span class="t" data-fr="Maladies" data-ar="أمراض">Maladies</span></button>
+      <button class="tab-mini" onclick="filterForum('irrigation',this)"><span class="t" data-fr="Irrigation" data-ar="ري">Irrigation</span></button>
+      <button class="tab-mini" onclick="filterForum('engrais',this)"><span class="t" data-fr="Engrais" data-ar="أسمدة">Engrais</span></button>
+      <button class="tab-mini" onclick="filterForum('recolte',this)"><span class="t" data-fr="Récolte" data-ar="حصاد">Récolte</span></button>
+    </div>
+    <div id="forumPosts"></div>
+  </div>
+
+  </main>
+</div>
+
+<script>
+/* ================================================================
+   LANGUAGE SYSTEM
+================================================================ */
+let LANG = localStorage.getItem('agrosmart_lang') || 'fr';
+
+function setLang(l) {
+  LANG = l;
+  localStorage.setItem('agrosmart_lang', l);
+  const html = document.getElementById('htmlRoot');
+  html.setAttribute('lang', l);
+  html.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+  document.getElementById('btnFr').classList.toggle('active', l === 'fr');
+  document.getElementById('btnAr').classList.toggle('active', l === 'ar');
+  // Update all .t spans
+  document.querySelectorAll('.t[data-fr][data-ar]').forEach(el => {
+    el.textContent = el.getAttribute('data-' + l);
+  });
+  // Specific dynamic texts
+  updateDynamicTexts();
+  // Re-render dynamic components
+  renderCultures();
+  renderProblemes();
+  renderGestion();
+  renderForum(forumPosts);
+  renderQuickBtns();
+  updatePlaceholders();
+}
+
+function updateDynamicTexts() {
+  const d = TEXTS[LANG];
+  document.getElementById('hdrSub').textContent = d.hdrSub;
+  document.getElementById('badgeSeason').textContent = d.badgeSeason;
+  document.getElementById('heroTitle').textContent = d.heroTitle;
+  document.getElementById('heroDesc').textContent = d.heroDesc;
+  document.getElementById('iaDesc').textContent = d.iaDesc;
+  document.getElementById('itinHint').textContent = d.itinHint;
+  document.getElementById('welcomeMsg').textContent = d.welcomeMsg;
+  document.getElementById('apiNoticeText').innerHTML = d.apiNoticeText;
+}
+
+function updatePlaceholders() {
+  const d = TEXTS[LANG];
+  document.getElementById('searchCulture').placeholder = d.searchPlaceholder;
+  document.getElementById('chatInput').placeholder = d.chatPlaceholder;
+  document.getElementById('postTitle').placeholder = d.postTitlePH;
+  document.getElementById('postBody').placeholder = d.postBodyPH;
+  document.getElementById('postTags').placeholder = d.postTagsPH;
+  // Update itinSelect first option
+  const sel = document.getElementById('itinSelect');
+  if (sel && sel.options[0]) sel.options[0].text = d.selectCulture;
+}
+
+const TEXTS = {
+  fr: {
+    hdrSub: 'Votre assistant agricole intelligent',
+    badgeSeason: 'Été 2026',
+    heroTitle: 'Bonjour, Agriculteur 👋',
+    heroDesc: 'Tableau de bord agricole — cultures, maladies, irrigation, conseil IA et gestion d\'exploitation.',
+    iaDesc: 'Posez vos questions sur les cultures, maladies, fertilisation, irrigation, produits phytosanitaires...',
+    itinHint: 'Sélectionnez une culture pour afficher le calendrier cultural complet.',
+    welcomeMsg: 'Bonjour ! Je suis votre conseiller agronomique IA. Je peux vous aider sur toutes vos questions agricoles : cultures, maladies et ravageurs, produits phytosanitaires (matières actives + noms commerciaux), fertilisation, irrigation, itinéraires techniques et gestion d\'exploitation. Comment puis-je vous aider ?',
+    searchPlaceholder: '🔍  Rechercher une culture...',
+    chatPlaceholder: 'Posez votre question agricole...',
+    postTitlePH: 'Titre de votre question...',
+    postBodyPH: 'Décrivez votre problème en détail...',
+    postTagsPH: 'Tags séparés par des virgules : ex. tomate, mildiou',
+    selectCulture: '-- Choisir une culture --',
+    apiNoticeText: 'Pour utiliser le Conseil IA, entrez votre clé API Anthropic (format : sk-ant-...). Obtenez-la sur <a href="https://console.anthropic.com" target="_blank" style="color:var(--amber);">console.anthropic.com</a>.',
+    sysPrompt: `Tu es AgroSmart, un expert agronome spécialisé dans l'agriculture algérienne et maghrébine. Tu donnes des conseils précis et pratiques sur les cultures, maladies (avec matières actives et noms commerciaux des produits homologués en Algérie), fertilisation, irrigation, itinéraires techniques et gestion d'exploitation. Réponds toujours en FRANÇAIS.`,
+    infoTab: 'Informations', disTab: 'Maladies', irrTab: 'Irrigation', fertTab: 'Fertilisation', itinTab: 'Itinéraire',
+    aiBtn: 'Conseil IA ↗', fullBtn: 'Fiche complète →', fullIABtn: 'Programme complet IA ↗', deepBtn: 'Conseils approfondis IA ↗', genBtn: 'Générer avec IA ↗',
+    season: 'Saison de culture', water: 'Besoins en eau', soil: 'Type de sol préféré', region: 'Régions de culture',
+    sympt: 'Symptômes', active: 'Matières actives', products: 'Produits homologués (Algérie)', prevention: 'Prévention', dar: 'Délai avant récolte (DAR)',
+    itinTitle: 'Itinéraire technique', itinSub: 'Calendrier cultural complet — Algérie',
+    noMaladies: 'Aucune maladie spécifique répertoriée.',
+    irr_total: 'Besoin total saison', irr_method: 'Méthode conseillée', irr_freq: 'Fréquence estivale', irr_crit: 'Période critique',
+    irr_note: 'Arroser tôt le matin ou en soirée. Contrôler l\'humidité du sol à 20–30 cm de profondeur avant chaque irrigation.',
+    fert_n: 'Azote total (N)', fert_p: 'Phosphore (P2O5) de fond', fert_k: 'Potasse (K2O)', fert_org: 'Matière organique (fumier)',
+    fert_note: 'Fractionner l\'azote en 2–3 apports. Toujours baser la fertilisation sur une analyse de sol.',
+    severHigh: '⚠ Risque élevé', severMed: '! Risque modéré', severLow: 'Faible risque',
+    itin_not_found: 'Cet itinéraire n\'est pas encore intégré. Générez-le avec le Conseil IA !',
+    likeBtn: 'Réponse IA ↗', newPostTitle: 'Nouvelle question',
+    forum_like: 'J\'aime', forum_ia: 'Réponse IA ↗',
+    forum_prompt: 'Répondez à cette question d\'un agriculteur : ',
+    quickBtns: [
+      { label: '🍅 Mildiou tomate', q: 'Quels sont les symptômes du mildiou de la tomate et quel traitement appliquer (matières actives et produits commerciaux) ?' },
+      { label: '🌾 Blé dur', q: 'Quel itinéraire technique complet pour le blé dur en Algérie (semis, fertilisation, traitements, récolte) ?' },
+      { label: '🌽 Fertilisation maïs', q: 'Comment fertiliser le maïs grain en Algérie ? Doses N-P-K et produits recommandés.' },
+      { label: '🐛 Pucerons céréales', q: 'Quels produits phytosanitaires (matières actives et noms commerciaux) pour traiter les pucerons sur céréales ?' },
+      { label: '💧 Irrigation tomate', q: 'Comment calculer les besoins en irrigation pour la tomate sous serre en été ? Fréquence et doses.' },
+      { label: '📋 Gestion exploitation', q: 'Quel est le modèle de gestion d\'une exploitation céréalière de 50 ha en Algérie ? Rotation, budget, organisation.' },
+      { label: '🥔 Engrais pomme de terre', q: 'Quels engrais utiliser pour la pomme de terre ? Doses et moments d\'apport.' },
+      { label: '🍇 Oïdium vigne', q: 'Comment traiter l\'oïdium de la vigne en agriculture conventionnelle et biologique ?' }
+    ],
+    forum_posts: [
+      { auteur:'Mohammed B.', initiales:'MB', couleur:'green', date:'Il y a 2h', titre:'Taches jaunes sur mes tomates — mildiou ou alternariose ?', corps:'Bonjour à tous, j\'ai des taches sur mes feuilles de tomate, jaunes avec un léger duvet blanchâtre dessous. Les plants font 60 cm. Quelqu\'un peut m\'aider ?', tags:['tomate','maladie','mildiou'], likes:12, reponses:5, cat:'maladie' },
+      { auteur:'Fatima O.', initiales:'FO', couleur:'amber', date:'Il y a 5h', titre:'Dose d\'urée pour blé dur au stade tallage', corps:'Quelle dose d\'urée recommandez-vous pour une parcelle de blé dur au stade tallage ? Sol argilo-calcaire, précédent cultural jachère.', tags:['ble','engrais','azote'], likes:8, reponses:3, cat:'engrais' },
+      { auteur:'Karim D.', initiales:'KD', couleur:'teal', date:'Hier', titre:'Dimensionnement goutte-à-goutte pour 2000 m² de tomates', corps:'Je souhaite installer un système d\'irrigation goutte-à-goutte pour 2000 m² de tomates sous serre plastique. Quel débit recommandez-vous ?', tags:['irrigation','tomate','serre'], likes:21, reponses:9, cat:'irrigation' },
+      { auteur:'Rachid T.', initiales:'RT', couleur:'coral', date:'Il y a 2 jours', titre:'Rendement orge très faible cette campagne', corps:'Mon orge a donné seulement 12 q/ha cette année contre 28 q/ha l\'an dernier. Pas de maladie visible, les pluies étaient correctes.', tags:['orge','rendement','fertilisation'], likes:15, reponses:7, cat:'engrais' },
+      { auteur:'Amina S.', initiales:'AS', couleur:'green', date:'Il y a 3 jours', titre:'Quand récolter les pommes de terre (variété Spunta) ?', corps:'Mes pommes de terre variété Spunta ont été plantées mi-mars. Comment savoir si elles sont prêtes pour la récolte ? Quelques fanes jaunissent.', tags:['pomme-de-terre','recolte'], likes:6, reponses:4, cat:'recolte' }
+    ]
+  },
+  ar: {
+    hdrSub: 'مساعدك الزراعي الذكي',
+    badgeSeason: 'صيف 2026',
+    heroTitle: 'مرحباً أيها الفلاح 👋',
+    heroDesc: 'لوحة قيادة زراعية — المحاصيل، الأمراض، الري، المستشار الذكي وإدارة المستثمرة.',
+    iaDesc: 'اطرح أسئلتك حول المحاصيل، الأمراض، التسميد، الري، المنتجات النباتية...',
+    itinHint: 'اختر محصولاً لعرض التقويم الزراعي الكامل.',
+    welcomeMsg: 'مرحباً! أنا مستشارك الزراعي الذكي. يمكنني مساعدتك في جميع أسئلتك الزراعية: المحاصيل، الأمراض والآفات، المبيدات النباتية (المواد الفعّالة والأسماء التجارية)، التسميد، الري، الجداول التقنية وإدارة المستثمرة. كيف يمكنني مساعدتك؟',
+    searchPlaceholder: '🔍  ابحث عن محصول...',
+    chatPlaceholder: 'اطرح سؤالك الزراعي...',
+    postTitlePH: 'عنوان سؤالك...',
+    postBodyPH: 'صِف مشكلتك بالتفصيل...',
+    postTagsPH: 'الوسوم مفصولة بفواصل: مثال طماطم، بياض زغبي',
+    selectCulture: '-- اختر محصولاً --',
+    apiNoticeText: 'لاستخدام المستشار الذكي، أدخل مفتاح API من أنثروبيك (يبدأ بـ sk-ant-...). احصل عليه من <a href="https://console.anthropic.com" target="_blank" style="color:var(--amber);">console.anthropic.com</a>.',
+    sysPrompt: `أنت AgroSmart، خبير زراعي متخصص في الزراعة الجزائرية والمغاربية. تقدم نصائح دقيقة وعملية حول المحاصيل، والأمراض (مع المواد الفعّالة والأسماء التجارية للمنتجات المرخصة في الجزائر)، والتسميد، والري، والجداول التقنية، وإدارة المستثمرات. أجب دائماً باللغة العربية.`,
+    infoTab: 'معلومات', disTab: 'الأمراض', irrTab: 'الري', fertTab: 'التسميد', itinTab: 'الجدول',
+    aiBtn: 'نصيحة ذكية ←', fullBtn: 'البطاقة الكاملة ←', fullIABtn: 'برنامج علاج كامل ←', deepBtn: 'نصائح تفصيلية ←', genBtn: 'توليد بالذكاء الاصطناعي ←',
+    season: 'موسم الزراعة', water: 'احتياجات المياه', soil: 'نوع التربة', region: 'مناطق الزراعة',
+    sympt: 'الأعراض', active: 'المواد الفعّالة', products: 'المنتجات المرخصة (الجزائر)', prevention: 'الوقاية', dar: 'فترة الأمان قبل الحصاد (DAR)',
+    itinTitle: 'الجدول التقني', itinSub: 'التقويم الزراعي الكامل — الجزائر',
+    noMaladies: 'لا توجد أمراض محددة مُصنَّفة لهذا المحصول.',
+    irr_total: 'الاحتياج الإجمالي للموسم', irr_method: 'الطريقة الموصى بها', irr_freq: 'تكرار الصيف', irr_crit: 'المرحلة الحرجة',
+    irr_note: 'اسقِ في الصباح الباكر أو في المساء. تحقق من رطوبة التربة على عمق 20-30 سم قبل كل ري.',
+    fert_n: 'إجمالي النيتروجين (N)', fert_p: 'الفوسفور (P2O5) الأساسي', fert_k: 'البوتاسيوم (K2O)', fert_org: 'المادة العضوية (السماد البلدي)',
+    fert_note: 'قسّم النيتروجين على 2-3 دفعات. اعتمد دائماً على تحليل التربة قبل التسميد.',
+    severHigh: '⚠ خطر مرتفع', severMed: '! خطر متوسط', severLow: 'خطر منخفض',
+    itin_not_found: 'هذا الجدول غير مدمج بعد. ولّده بالمستشار الذكي!',
+    likeBtn: 'رد ذكي ←', newPostTitle: 'سؤال جديد',
+    forum_like: 'إعجاب', forum_ia: 'رد ذكي ←',
+    forum_prompt: 'أجب على هذا السؤال من فلاح: ',
+    quickBtns: [
+      { label: '🍅 بياض الطماطم', q: 'ما أعراض مرض البياض الزغبي في الطماطم وكيف أعالجه؟ (المواد الفعّالة والمنتجات التجارية)' },
+      { label: '🌾 القمح الصلب', q: 'ما الجدول التقني الكامل لزراعة القمح الصلب في الجزائر (البذر، التسميد، المعالجات، الحصاد)؟' },
+      { label: '🌽 تسميد الذرة', q: 'كيف أسمّد الذرة في الجزائر؟ جرعات N-P-K والمنتجات الموصى بها.' },
+      { label: '🐛 حشرة المَن', q: 'ما المبيدات النباتية (المواد الفعّالة والأسماء التجارية) لعلاج حشرة المَن في الحبوب؟' },
+      { label: '💧 ري الطماطم', q: 'كيف أحسب احتياجات الري للطماطم تحت البيت المحمي صيفاً؟ التكرار والكميات.' },
+      { label: '📋 إدارة المستثمرة', q: 'ما نموذج إدارة مستثمرة حبوب 50 هكتار في الجزائر؟ الدوران الزراعي، الميزانية، التنظيم.' },
+      { label: '🥔 أسمدة البطاطس', q: 'ما الأسمدة الملائمة للبطاطس؟ الجرعات وتوقيتات الإضافة.' },
+      { label: '🍇 البياض الدقيقي للكرمة', q: 'كيف أعالج البياض الدقيقي للكرمة في الزراعة التقليدية والعضوية؟' }
+    ],
+    forum_posts: [
+      { auteur:'محمد ب.', initiales:'م ب', couleur:'green', date:'منذ ساعتين', titre:'بقع صفراء على طماطمي — بياض زغبي أم ألترناريا؟', corps:'السلام عليكم، لاحظت بقعاً صفراء على أوراق الطماطم مع زغب أبيض من الأسفل. النباتات في طولها 60 سم. هل من يساعدني في التشخيص؟', tags:['طماطم','مرض','بياض زغبي'], likes:12, reponses:5, cat:'maladie' },
+      { auteur:'فاطمة أ.', initiales:'ف أ', couleur:'amber', date:'منذ 5 ساعات', titre:'جرعة اليوريا للقمح في طور التفريخ', corps:'ما الجرعة الموصى بها من اليوريا لقطعة قمح صلب في طور التفريخ؟ تربة طينية كلسية، سابقة الزراعة: بور.', tags:['قمح','أسمدة','نيتروجين'], likes:8, reponses:3, cat:'engrais' },
+      { auteur:'كريم د.', initiales:'ك د', couleur:'teal', date:'البارحة', titre:'تصميم نظام التنقيط لـ 2000 م² طماطم', corps:'أريد تركيب نظام ري بالتنقيط لـ 2000 م² طماطم تحت بيت بلاستيكي. ما التدفق الموصى به لكل قطارة؟', tags:['ري','طماطم','بيت بلاستيكي'], likes:21, reponses:9, cat:'irrigation' },
+      { auteur:'رشيد ت.', initiales:'ر ت', couleur:'coral', date:'منذ يومين', titre:'محصول الشعير منخفض جداً هذا الموسم', corps:'أعطى الشعير 12 قنطار/هكتار هذا العام مقابل 28 قنطار العام الماضي. لا أمراض ظاهرة والأمطار كانت كافية.', tags:['شعير','محصول','تسميد'], likes:15, reponses:7, cat:'engrais' },
+      { auteur:'أمينة س.', initiales:'أ س', couleur:'green', date:'منذ 3 أيام', titre:'متى أحصد البطاطس (صنف سبونتا)؟', corps:'زرعت البطاطس صنف سبونتا في منتصف مارس. كيف أعرف إذا كانت جاهزة للحصاد؟ بعض الأوراق تصفر.', tags:['بطاطس','حصاد'], likes:6, reponses:4, cat:'recolte' }
+    ]
+  }
+};
+
+/* ================================================================
+   DATA
+================================================================ */
+const CULTURES = [
+  { id:'ble', fr:{nom:'Blé dur',type:'Céréale',region:'Hauts plateaux',saison:'Oct–Juin',eau:'300–450mm',sol:'Argileux-limoneux',desc:'Culture emblématique des hauts plateaux algériens, base de la production de semoule et de pâtes alimentaires.'}, ar:{nom:'القمح الصلب',type:'حبوب',region:'الهضاب العليا',saison:'أكتوبر–يونيو',eau:'300–450 مم',sol:'طينية رملية',desc:'المحصول الرمز للهضاب العليا الجزائرية، أساس إنتاج السميد والمعكرونة.'}, emoji:'🌾' },
+  { id:'tomate', fr:{nom:'Tomate',type:'Légume',region:'Mitidja, Annaba',saison:'Fév–Oct',eau:'450–600mm',sol:'Fertile, bien drainé',desc:'Culture maraîchère principale, cultivée en plein champ et sous serre. Grande valeur commerciale.'}, ar:{nom:'الطماطم',type:'خضروات',region:'متيجة، عنابة',saison:'فبراير–أكتوبر',eau:'450–600 مم',sol:'خصبة، جيدة التصريف',desc:'المحصول البستاني الرئيسي، يُزرع في الحقل المكشوف وتحت البيوت المحمية.'}, emoji:'🍅' },
+  { id:'pomme-de-terre', fr:{nom:'Pomme de terre',type:'Légume',region:'Est & Ouest',saison:'Mars–Juil',eau:'400–500mm',sol:'Sableux-limoneux',desc:'Tubercule très consommé. Deux saisons possibles : printemps et automne selon les régions.'}, ar:{nom:'البطاطس',type:'خضروات',region:'الشرق والغرب',saison:'مارس–يوليو',eau:'400–500 مم',sol:'رملية طمية',desc:'درنة كثيرة الاستهلاك. موسمان ممكنان: ربيع وخريف حسب المنطقة.'}, emoji:'🥔' },
+  { id:'mais', fr:{nom:'Maïs',type:'Céréale',region:'Annaba, Sétif',saison:'Avr–Sep',eau:'500–700mm',sol:'Profond, fertile',desc:'Céréale à fort rendement, utilisée pour l\'alimentation humaine et animale (ensilage, grain).'}, ar:{nom:'الذرة',type:'حبوب',region:'عنابة، سطيف',saison:'أبريل–سبتمبر',eau:'500–700 مم',sol:'عميقة خصبة',desc:'حبوب ذات مردود عالٍ، تُستخدم للتغذية البشرية والحيوانية.'}, emoji:'🌽' },
+  { id:'oignon', fr:{nom:'Oignon',type:'Légume',region:'Toutes régions',saison:'Sep–Mai',eau:'300–400mm',sol:'Limoneux, frais',desc:'Culture à forte production en Algérie, exportable. Sensible aux maladies fongiques.'}, ar:{nom:'البصل',type:'خضروات',region:'جميع المناطق',saison:'سبتمبر–مايو',eau:'300–400 مم',sol:'طمية رطبة',desc:'محصول واسع الإنتاج في الجزائر وقابل للتصدير. حساس للأمراض الفطرية.'}, emoji:'🧅' },
+  { id:'vigne', fr:{nom:'Vigne',type:'Arboriculture',region:'Médéa, Mascara',saison:'Pérenne',eau:'300–400mm',sol:'Calcaire, pierreux',desc:'Grande tradition viticole en Algérie. Produit raisin de table et raisin de cuve.'}, ar:{nom:'الكرمة',type:'فلاحة الأشجار',region:'المدية، معسكر',saison:'معمّرة',eau:'300–400 مم',sol:'كلسية حجرية',desc:'تقليد عريق في الجزائر. تنتج عنب المائدة والعنب للعصير.'}, emoji:'🍇' },
+  { id:'olivier', fr:{nom:'Olivier',type:'Arboriculture',region:'Tizi Ouzou, Béjaïa',saison:'Pérenne',eau:'200–300mm',sol:'Calcaire, sec',desc:'Culture méditerranéenne par excellence. L\'Algérie est un des grands producteurs mondiaux d\'huile d\'olive.'}, ar:{nom:'الزيتون',type:'فلاحة الأشجار',region:'تيزي وزو، بجاية',saison:'معمّرة',eau:'200–300 مم',sol:'كلسية جافة',desc:'محصول البحر الأبيض المتوسط بامتياز. الجزائر من كبار منتجي زيت الزيتون في العالم.'}, emoji:'🫒' },
+  { id:'agrumes', fr:{nom:'Agrumes',type:'Arboriculture',region:'Blida, Mascara',saison:'Pérenne',eau:'500–700mm',sol:'Argileux, fertile',desc:'Orangers, clémentiniers et citronniers. Production concentrée sur la plaine de la Mitidja.'}, ar:{nom:'الحمضيات',type:'فلاحة الأشجار',region:'البليدة، معسكر',saison:'معمّرة',eau:'500–700 مم',sol:'طينية خصبة',desc:'برتقال وكليمانتين وليمون. الإنتاج متركز في سهل متيجة.'}, emoji:'🍊' },
+  { id:'lentille', fr:{nom:'Lentille',type:'Légumineuse',region:'Hauts plateaux',saison:'Nov–Mai',eau:'250–350mm',sol:'Calcaire, léger',desc:'Légumineuse fixatrice d\'azote, excellente dans les rotations. Peu exigeante en eau.'}, ar:{nom:'العدس',type:'بقوليات',region:'الهضاب العليا',saison:'نوفمبر–مايو',eau:'250–350 مم',sol:'كلسية خفيفة',desc:'بقوليات مثبّتة للنيتروجين، ممتازة في التناوب الزراعي. متطلباتها المائية منخفضة.'}, emoji:'🫘' },
+  { id:'orge', fr:{nom:'Orge',type:'Céréale',region:'Steppe, Hauts plateaux',saison:'Oct–Mai',eau:'200–350mm',sol:'Tous types',desc:'Céréale rustique adaptée aux zones arides. Utilisée pour l\'alimentation animale principalement.'}, ar:{nom:'الشعير',type:'حبوب',region:'السهوب، الهضاب العليا',saison:'أكتوبر–مايو',eau:'200–350 مم',sol:'جميع الأنواع',desc:'حبوب صلبة تتكيف مع المناطق الجافة. تُستخدم أساساً في تغذية الحيوانات.'}, emoji:'🌾' },
+  { id:'tournesol', fr:{nom:'Tournesol',type:'Oléagineux',region:'Annaba, Guelma',saison:'Mar–Sep',eau:'350–450mm',sol:'Profond, fertile',desc:'Culture oléagineuse à bonne valeur marchande. Bon précédent pour les céréales.'}, ar:{nom:'عباد الشمس',type:'زيتية',region:'عنابة، قالمة',saison:'مارس–سبتمبر',eau:'350–450 مم',sol:'عميقة خصبة',desc:'محصول زيتي ذو قيمة تجارية جيدة. سابقة ممتازة للحبوب.'}, emoji:'🌻' },
+  { id:'pois-chiche', fr:{nom:'Pois chiche',type:'Légumineuse',region:'Sétif, M\'Sila',saison:'Nov–Mai',eau:'300–400mm',sol:'Argilo-calcaire',desc:'Base alimentaire importante. Résistant à la sécheresse, idéal en zone semi-aride.'}, ar:{nom:'الحمص',type:'بقوليات',region:'سطيف، المسيلة',saison:'نوفمبر–مايو',eau:'300–400 مم',sol:'طينية كلسية',desc:'أساس غذائي مهم. مقاوم للجفاف، مثالي في المناطق شبه الجافة.'}, emoji:'🫘' }
+];
+
+const PROBLEMES = [
+  { id:'mildiou', fr:{nom:'Mildiou',type:'maladie',cultures:'vigne, tomate, pomme de terre, oignon',sympt:'Taches jaunes huileuses sur la face supérieure des feuilles, duvet blanc à grisâtre en dessous. Brunissement et nécrose rapides. Attaque possible sur fruits.',matieres:['Mancozèbe','Fosetyl-Aluminium','Oxyde cuivreux','Métalaxyl-M + Mancozèbe'],produits:['Mancozèbe 80% WP — Mancozèbe Chouara (2,5 kg/ha)','Fosetyl-Al — Mikal Flash SC (3 l/ha)','Bouillie bordelaise RSR — Nordox 75 WG (2 kg/ha)','Métalaxyl-M — Ridomil Gold MZ (2,5 kg/ha)'],prevention:'Rotation des cultures. Bonne aération. Éviter excès d\'humidité foliaire. Traitement préventif en période pluvieuse.',dal:'7–14 jours'}, ar:{nom:'البياض الزغبي',type:'مرض فطري',cultures:'كرمة، طماطم، بطاطس، بصل',sympt:'بقع صفراء زيتية على الوجه العلوي للأوراق، زغب أبيض رمادي من الأسفل. اصفرار وجفاف سريع. قد يصيب الثمار.',matieres:['مانكوزيب','فوستيل ألومنيوم','أكسيد النحاس','ميتالاكسيل-م + مانكوزيب'],produits:['مانكوزيب 80% WP — مانكوزيب شوارة (2.5 كغ/هك)','فوستيل — ميكال فلاش SC (3 ل/هك)','مرق بوردو — Nordox 75 WG (2 كغ/هك)'],prevention:'تناوب المحاصيل. تهوية جيدة. تجنب الرطوبة الزائدة. علاج وقائي في موسم الأمطار.',dal:'7–14 يوم'}, emoji:'🍄', type:'maladie', severite:'high', cultures:['vigne','tomate','pomme-de-terre','oignon'] },
+  { id:'oidium', fr:{nom:'Oïdium',type:'maladie',cultures:'vigne, courgette, melon, piment',sympt:'Feutrage blanc poudreux sur feuilles et tiges. Déformation des jeunes feuilles, dessèchement.',matieres:['Soufre mouillable','Trifloxystrobine','Penconazole','Myclobutanil'],produits:['Soufre mouillable — Thiovit Jet 80 WG (3–5 kg/ha)','Trifloxystrobine — Flint 50 WG (0,15 kg/ha)','Penconazole — Topas 100 EC (0,4 l/ha)'],prevention:'Variétés résistantes. Bonne aération. Éviter excès d\'azote.',dal:'7–10 jours'}, ar:{nom:'البياض الدقيقي',type:'مرض فطري',cultures:'كرمة، كوسة، بطيخ، فلفل',sympt:'طبقة بيضاء دقيقية على الأوراق والسيقان. تشوه الأوراق الشابة وجفافها.',matieres:['كبريت قابل للبلل','ترايفلوكسيسترابين','بنكونازول'],produits:['كبريت — Thiovit Jet 80 WG (3–5 كغ/هك)','ترايفلوكسيسترابين — Flint 50 WG (0.15 كغ/هك)'],prevention:'أصناف مقاومة. تهوية جيدة. تجنب الإفراط في النيتروجين.',dal:'7–10 أيام'}, emoji:'⬜', type:'maladie', severite:'med', cultures:['vigne','courgette','pastèque'] },
+  { id:'rouille', fr:{nom:'Rouille (céréales)',type:'maladie',cultures:'blé, orge, sorgho',sympt:'Pustules orangées ou brunes sur feuilles et tiges. Dessèchement prématuré. Pertes de rendement 30–50%.',matieres:['Tébuconazole','Propiconazole','Époxiconazole'],produits:['Tébuconazole 250 — Folicur 250 EW (0,75–1 l/ha)','Propiconazole — Tilt 250 EC (0,5 l/ha)','Époxiconazole — Opus 125 SC (1 l/ha)'],prevention:'Variétés résistantes. Respecter dates de semis. Traitement fongicide préventif.',dal:'28–35 jours'}, ar:{nom:'الصدأ (الحبوب)',type:'مرض فطري',cultures:'قمح، شعير، ذرة رفيعة',sympt:'بثور برتقالية أو بنية على الأوراق والسيقان. جفاف مبكر. خسائر 30–50% في المردود.',matieres:['تيبوكونازول','بروبيكونازول','إيبوكسيكونازول'],produits:['تيبوكونازول — Folicur 250 EW (0.75–1 ل/هك)','بروبيكونازول — Tilt 250 EC (0.5 ل/هك)'],prevention:'أصناف مقاومة. احترام مواعيد البذر. علاج فطري وقائي.',dal:'28–35 يوم'}, emoji:'🟠', type:'maladie', severite:'high', cultures:['ble','orge'] },
+  { id:'pucerons', fr:{nom:'Pucerons',type:'ravageur',cultures:'blé, maïs, tomate, oignon',sympt:'Colonies de petits insectes verts/noirs sur jeunes pousses. Enroulement des feuilles, miellat, fumagine. Vecteurs de virus.',matieres:['Imidaclopride','Lambdacyhalothrine','Thiamethoxam','Pirimicarbe'],produits:['Imidaclopride — Confidor 200 SL (0,5 l/ha)','Lambdacyhalothrine — Karate Zeon 50 CS (0,3 l/ha)','Pirimicarbe — Pirimor 50 WG (0,25 kg/ha)'],prevention:'Favoriser auxiliaires (coccinelles). Éviter excès d\'azote. Pièges jaunes.',dal:'7–14 jours'}, ar:{nom:'حشرة المَن',type:'آفة حشرية',cultures:'قمح، ذرة، طماطم، بصل',sympt:'مستعمرات حشرات خضراء/سوداء على البراعم الشابة. تجعد الأوراق، ندوة عسلية، سواد. ناقلة لفيروسات.',matieres:['إيميداكلوبريد','لامبدا سيهالوترين','ثياميثوكسام'],produits:['إيميداكلوبريد — Confidor 200 SL (0.5 ل/هك)','لامبدا — Karate Zeon 50 CS (0.3 ل/هك)'],prevention:'تشجيع الحشرات المفترسة (أبو العيد). تجنب الإفراط في النيتروجين. فخاخ صفراء.',dal:'7–14 يوم'}, emoji:'🐛', type:'ravageur', severite:'med', cultures:['ble','mais','tomate','oignon'] },
+  { id:'nematodes', fr:{nom:'Nématodes à galles',type:'ravageur',cultures:'tomate, pomme de terre, carotte',sympt:'Galles sur racines. Jaunissement, flétrissement, retard de croissance. Visible à l\'arrachage.',matieres:['Fosthiazate','Dazomet','Oxamyl'],produits:['Fosthiazate — Nemathorin 150 EC (10 l/ha)','Dazomet — Basamid Granulat (40–50 g/m²)'],prevention:'Rotation longue (4 ans min). Solarisation estivale 6–8 semaines. Variétés résistantes (Mi).',dal:'Avant plantation'}, ar:{nom:'النيماتودا العقدية',type:'آفة',cultures:'طماطم، بطاطس، جزر',sympt:'عقد على الجذور. اصفرار وذبول وتأخر النمو. يتضح عند الاقتلاع.',matieres:['فوسثيازات','دازوميت','أوكساميل'],produits:['فوسثيازات — Nemathorin 150 EC (10 ل/هك)','دازوميت — Basamid (40–50 غ/م²)'],prevention:'تناوب طويل (4 سنوات). تشميس التربة 6–8 أسابيع. أصناف مقاومة.',dal:'قبل الزراعة'}, emoji:'🪱', type:'ravageur', severite:'high', cultures:['tomate','pomme-de-terre','carotte'] },
+  { id:'botrytis', fr:{nom:'Botrytis (Pourriture grise)',type:'maladie',cultures:'tomate, vigne, laitue',sympt:'Pourriture molle grise sur organes blessés ou affaiblis. Sporulation grise visible. Progression rapide par temps humide.',matieres:['Iprodione','Boscalide','Fenhexamide','Cyprodinil + Fludioxonil'],produits:['Iprodione — Rovral 500 SC (1,5 l/ha)','Boscalide — Bellis WG (0,8 kg/ha)','Fenhexamide — Teldor 500 SC (1,5 l/ha)'],prevention:'Aérer les cultures. Éliminer parties mortes. Éviter blessures et irrigation le soir.',dal:'7–14 jours'}, ar:{nom:'البوتريتيس (العفن الرمادي)',type:'مرض فطري',cultures:'طماطم، كرمة، خس',sympt:'عفن رمادي طري على الأعضاء المجروحة أو الضعيفة. تشجير رمادي ظاهر. تقدم سريع في الجو الرطب.',matieres:['إيبروديون','بوسكاليد','فنهكساميد'],produits:['إيبروديون — Rovral 500 SC (1.5 ل/هك)','بوسكاليد — Bellis WG (0.8 كغ/هك)'],prevention:'تهوية المحاصيل. إزالة الأجزاء الميتة. تجنب الجروح والسقي المسائي.',dal:'7–14 يوم'}, emoji:'🍇', type:'maladie', severite:'high', cultures:['tomate','vigne'] },
+  { id:'carence-fer', fr:{nom:'Chlorose ferrique',type:'carence',cultures:'vigne, agrumes, olivier, pêche',sympt:'Jaunissement internervaire des jeunes feuilles (nervures vertes). Nanisme, perte de vigueur. Fréquent sur sols calcaires.',matieres:['Fer chélaté EDDHA','Sulfate de fer'],produits:['Chélate EDDHA 6% — Sequestrene 138 Fe (40–80 g/plante)','Sulfate de fer — application foliaire (2–3 g/l)'],prevention:'Corriger le pH (objectif 6.5–7). Amendements organiques. Éviter calcaire actif > 10%.',dal:'Sans DAR'}, ar:{nom:'الاصفرار الحديدي',type:'نقص غذائي',cultures:'كرمة، حمضيات، زيتون',sympt:'اصفرار بين العروق في الأوراق الشابة (العروق تبقى خضراء). تقزم وضعف. شائع في التربة الكلسية.',matieres:['حديد مخلبي EDDHA','كبريتات الحديد'],produits:['Sequestrene 138 Fe (40–80 غ/شجرة)','كبريتات الحديد — رش ورقي (2–3 غ/ل)'],prevention:'تصحيح الـ pH (6.5–7). تعديلات عضوية. تجنب الجير النشط > 10%.',dal:'بدون DAR'}, emoji:'💛', type:'carence', severite:'med', cultures:['vigne','agrumes','olivier'] }
+];
+
+const ITINERAIRES = {
+  ble: {
+    fr:{ nom:'Blé dur', steps:[
+      {mois:'Octobre',titre:'Préparation du sol & Semis',desc:'Labour profond 25–30 cm, hersage, nivellement. Semis : 150–180 kg/ha semences certifiées. Densité : 350–400 grains/m². Engrais fond : P2O5 60–80 u + K2O 40–60 u/ha.'},
+      {mois:'Novembre',titre:'Levée & Désherbage',desc:'Surveiller levée (7–12 jours). Herbicide post-levée précoce si adventices : Isoproturon 500 g/l à 2,5 l/ha.'},
+      {mois:'Décembre–Janvier',titre:'Tallage & 1er azote',desc:'Stade tallage : 30–40 u N/ha (urée 46% ou ammonitrate 33.5%). Surveiller rouille jaune.'},
+      {mois:'Février–Mars',titre:'Montaison & 2e azote',desc:'Apport 60–80 u N/ha. Régulateur de croissance si risque de verse (chlorméquat 1,5 l/ha). Fongicide si rouille.'},
+      {mois:'Avril',titre:'Épiaison & Protection',desc:'Traitement fongicide à l\'épiaison : tébuconazole 0,75 l/ha. Insecticide anti-cécidomyies si seuil dépassé.'},
+      {mois:'Juin–Juillet',titre:'Récolte & Conservation',desc:'Moissonner à 12–14% humidité. Rendement : 25–45 q/ha (irrigué), 15–25 q/ha (sec). Stocker à < 12%.'}
+    ]},
+    ar:{ nom:'القمح الصلب', steps:[
+      {mois:'أكتوبر',titre:'تحضير التربة والبذر',desc:'حرث عميق 25–30 سم، تسوية. البذر: 150–180 كغ/هك بذور معتمدة. الكثافة: 350–400 حبة/م². سماد أساسي: P2O5 60–80 وحدة + K2O 40–60 وحدة/هك.'},
+      {mois:'نوفمبر',titre:'الإنبات ومكافحة الأعشاب',desc:'مراقبة الإنبات (7–12 يوماً). مبيد أعشاب بعد الإنبات إذا لزم: ايزوبروتورون 2.5 ل/هك.'},
+      {mois:'ديسمبر–يناير',titre:'التفريخ والجرعة الأولى من النيتروجين',desc:'مرحلة التفريخ: 30–40 وحدة N/هك (يوريا 46% أو نترات الأمونيوم). مراقبة صدأ الأصفر.'},
+      {mois:'فبراير–مارس',titre:'الاستطالة والجرعة الثانية',desc:'جرعة 60–80 وحدة N/هك. منظم نمو إذا خطر الرقاد. مبيد فطري إذا صدأ.'},
+      {mois:'أبريل',titre:'السنبلة والحماية',desc:'علاج فطري عند السنبلة: تيبوكونازول 0.75 ل/هك. مبيد حشري عند تجاوز العتبة.'},
+      {mois:'يونيو–يوليو',titre:'الحصاد والتخزين',desc:'الحصاد عند 12–14% رطوبة. المردود: 25–45 قنطار/هك (مروي)، 15–25 (بعلي). التخزين عند < 12%.'}
+    ]}
+  },
+  tomate: {
+    fr:{ nom:'Tomate', steps:[
+      {mois:'Janvier–Février',titre:'Pépinière (sous abri)',desc:'Semis en plaques alvéolées à 22–25°C, substrat stérilisé. Durée : 45–55 jours.'},
+      {mois:'Mars–Avril',titre:'Transplantation',desc:'Plants à 15–20 cm. Espacement : 1 m × 0.5 m (20 000 plants/ha). Engrais fond : P2O5 80–100 u + K2O 120–150 u/ha.'},
+      {mois:'Avril–Mai',titre:'Croissance & Tuteurage',desc:'Tuteurs ou ficelles. Ébourgeonnage hebdomadaire. Irrigation : 3–5 l/plant/jour. N : 40 u N/ha.'},
+      {mois:'Mai–Juin',titre:'Floraison & Protection',desc:'Traitement mildiou si temps humide (mancozèbe 2,5 kg/ha). Surveiller pucerons et aleurodes.'},
+      {mois:'Juin–Juillet',titre:'Fructification',desc:'Irrigation : 6–10 l/plant/jour. Fertigation : N 30 u + K2O 60 u/ha/semaine.'},
+      {mois:'Juillet–Octobre',titre:'Récolte',desc:'Récolte à maturité rouge. Rendement : 60–120 t/ha. Conservation à 12–15°C.'}
+    ]},
+    ar:{ nom:'الطماطم', steps:[
+      {mois:'يناير–فبراير',titre:'المشتل (تحت المظلة)',desc:'بذر في أصص عند 22–25°م، ركيزة معقمة. المدة: 45–55 يوماً.'},
+      {mois:'مارس–أبريل',titre:'الشتل',desc:'النباتات 15–20 سم. المسافات: 1م × 0.5م (20,000 نبتة/هك). سماد أساسي: P2O5 80–100 + K2O 120–150 وحدة/هك.'},
+      {mois:'أبريل–مايو',titre:'النمو والتدعيم',desc:'ركائز أو خيوط. إزالة السرطانات أسبوعياً. الري: 3–5 ل/نبتة/يوم. N: 40 وحدة/هك.'},
+      {mois:'مايو–يونيو',titre:'التزهير والحماية',desc:'علاج بياض زغبي إذا رطوبة عالية (مانكوزيب 2.5 كغ/هك). مراقبة المَن والذبابة البيضاء.'},
+      {mois:'يونيو–يوليو',titre:'العقد والتثمير',desc:'الري: 6–10 ل/نبتة/يوم. سماد بالري: N 30 + K2O 60 وحدة/هك/أسبوع.'},
+      {mois:'يوليو–أكتوبر',titre:'الحصاد',desc:'الحصاد عند النضج الأحمر. المردود: 60–120 ط/هك. التخزين عند 12–15°م.'}
+    ]}
+  },
+  mais: {
+    fr:{ nom:'Maïs', steps:[
+      {mois:'Avril',titre:'Semis & Engrais fond',desc:'Semis 5–6 cm. Densité : 75 000–80 000 grains/ha. Engrais fond : P2O5 80–100 u + K2O 80 u/ha. Herbicide pré-levée.'},
+      {mois:'Mai',titre:'Levée & 1er azote',desc:'Levée 8–12 jours. 1er azote : 40 u N/ha. Irrigation si pas de pluie.'},
+      {mois:'Juin',titre:'Croissance & Azote principal',desc:'Stade 8–10 feuilles : 80–100 u N/ha. Total saison : 150–200 u N/ha. Traitement pyrale si nécessaire.'},
+      {mois:'Juillet–Août',titre:'Floraison (critique eau)',desc:'Irrigation : 8–10 mm/jour. Ne jamais manquer d\'eau de la floraison à la formation des grains.'},
+      {mois:'Septembre–Octobre',titre:'Récolte',desc:'Récolte grain sec à 14% humidité. Rendement : 60–110 q/ha.'}
+    ]},
+    ar:{ nom:'الذرة', steps:[
+      {mois:'أبريل',titre:'البذر والسماد الأساسي',desc:'البذر على عمق 5–6 سم. الكثافة: 75,000–80,000 بذرة/هك. سماد أساسي: P2O5 80–100 + K2O 80 وحدة/هك. مبيد أعشاب قبل الإنبات.'},
+      {mois:'مايو',titre:'الإنبات والجرعة الأولى',desc:'الإنبات في 8–12 يوماً. أولى N: 40 وحدة/هك. ري إذا لا أمطار.'},
+      {mois:'يونيو',titre:'النمو والنيتروجين الرئيسي',desc:'مرحلة 8–10 أوراق: 80–100 وحدة N/هك. الإجمالي: 150–200 وحدة/هك. علاج حشرة الحفار إذا لزم.'},
+      {mois:'يوليو–أغسطس',titre:'التزهير (حرج للمياه)',desc:'الري: 8–10 مم/يوم. لا تقطع الماء من التزهير حتى تكوين الحبوب.'},
+      {mois:'سبتمبر–أكتوبر',titre:'الحصاد',desc:'الحصاد عند 14% رطوبة. المردود: 60–110 قنطار/هك.'}
+    ]}
+  }
+};
+
+const GESTION_DATA = {
+  fr:[
+    {id:'finance',icon:'ti-coin',titre:'Gestion financière',desc:'Coûts, revenus, marge brute et résultat d\'exploitation agricole.',html:`<div class="card"><div class="section-title"><i class="ti ti-coin"></i> Budget prévisionnel — Blé dur (10 ha)</div><div class="info-row"><span class="info-label">Semences certifiées</span><span class="info-value">93 600 DA</span></div><div class="info-row"><span class="info-label">Engrais (P+N+K)</span><span class="info-value">180 000–250 000 DA</span></div><div class="info-row"><span class="info-label">Phytosanitaires</span><span class="info-value">50 000–90 000 DA</span></div><div class="info-row"><span class="info-label">Travaux mécanisés</span><span class="info-value">120 000–180 000 DA</span></div><div class="info-row"><span class="info-label">Main-d'œuvre & divers</span><span class="info-value">60 000–100 000 DA</span></div><div class="info-row"><span class="info-label"><strong>Total charges / 10 ha</strong></span><span class="info-value"><strong>503 000–713 000 DA</strong></span></div><div class="info-row"><span class="info-label">Recette brute (30 q/ha × 5 500 DA)</span><span class="info-value">1 650 000 DA</span></div><div class="info-row"><span class="info-label" style="color:var(--green-mid);font-weight:600;">Marge brute estimée</span><span class="info-value" style="color:var(--green-mid);font-weight:600;">937 000–1 147 000 DA</span></div></div>`},
+    {id:'rotation',icon:'ti-refresh',titre:'Rotation des cultures',desc:'Assolement et successions culturales recommandées.',html:`<div class="card"><div class="section-title"><i class="ti ti-refresh"></i> Rotations recommandées</div><div class="info-row"><span class="info-label">Blé dur → Jachère</span><span class="badge badge-green">2 ans</span></div><div class="info-row"><span class="info-label">Blé dur → Pois chiche → Blé</span><span class="badge badge-green">3 ans optimal</span></div><div class="info-row"><span class="info-label">Tomate → Céréale → Légumineuse</span><span class="badge badge-teal">Maraîchage</span></div><div class="info-row"><span class="info-label">Pomme de terre → Céréale × 3</span><span class="badge badge-amber">4 ans min.</span></div></div>`},
+    {id:'irrigation',icon:'ti-droplet',titre:'Plan d\'irrigation',desc:'Besoins en eau et techniques d\'irrigation.',html:`<div class="card"><div class="section-title"><i class="ti ti-droplet"></i> Besoins en eau par culture</div><div class="info-row"><span class="info-label">Tomate (plein champ)</span><span class="info-value">550–700 mm/cycle</span></div><div class="info-row"><span class="info-label">Maïs</span><span class="info-value">500–700 mm/cycle</span></div><div class="info-row"><span class="info-label">Pomme de terre</span><span class="info-value">450–550 mm/cycle</span></div><div class="info-row"><span class="info-label">Blé irrigué</span><span class="info-value">200–350 mm/cycle</span></div><div style="margin-top:12px;background:var(--teal-light);border-radius:8px;padding:10px;font-size:12px;color:var(--teal);">💧 Goutte-à-goutte : économie de 30–50% d'eau vs aspersion. Subventionné à 40–50% par le FNDA.</div></div>`},
+    {id:'fertilisation',icon:'ti-flask',titre:'Plan de fertilisation',desc:'Engrais recommandés, doses et calendrier.',html:`<div class="card"><div class="section-title"><i class="ti ti-flask"></i> Fertilisation raisonnée</div><div class="info-row"><span class="info-label">Blé dur — N total</span><span class="info-value">100–140 u N/ha</span></div><div class="info-row"><span class="info-label">Tomate — N total</span><span class="info-value">150–200 u N/ha</span></div><div class="info-row"><span class="info-label">Tomate — K2O total</span><span class="info-value">200–250 u K2O/ha</span></div><div class="info-row"><span class="info-label">Maïs — N total</span><span class="info-value">160–200 u N/ha</span></div><div class="info-row"><span class="info-label">Fumier de ferme</span><span class="info-value">15–25 t/ha tous les 2–3 ans</span></div></div>`},
+    {id:'materiel',icon:'ti-tractor',titre:'Matériel & mécanisation',desc:'Parc matériel recommandé et entretien.',html:`<div class="card"><div class="section-title"><i class="ti ti-tractor"></i> Parc matériel</div><div class="info-row"><span class="info-label">Tracteur 4RM 75–90 CV</span><span class="badge badge-green">Essentiel</span></div><div class="info-row"><span class="info-label">Charrue à disques</span><span class="badge badge-green">Essentiel</span></div><div class="info-row"><span class="info-label">Semoir à céréales</span><span class="badge badge-green">Essentiel</span></div><div class="info-row"><span class="info-label">Pulvérisateur 400–600 L</span><span class="badge badge-amber">Recommandé</span></div><div class="info-row"><span class="info-label">Système irrigation G-à-G</span><span class="badge badge-teal">Investissement</span></div></div>`},
+    {id:'reglementation',icon:'ti-file-certificate',titre:'Réglementation & subventions',desc:'Législation agricole et aides FNDA.',html:`<div class="card"><div class="section-title"><i class="ti ti-file-certificate"></i> Cadre réglementaire Algérie</div><div class="info-row"><span class="info-label">Registre agricole</span><span class="badge badge-red">Obligatoire</span></div><div class="info-row"><span class="info-label">Soutien FNDA — Semences (50%)</span><span class="badge badge-green">Subvention</span></div><div class="info-row"><span class="info-label">Soutien FNDA — Irrigation (40–50%)</span><span class="badge badge-green">Subvention</span></div><div class="info-row"><span class="info-label">Crédit Ettahadi (BADR)</span><span class="badge badge-teal">Crédit agricole</span></div></div>`}
+  ],
+  ar:[
+    {id:'finance',icon:'ti-coin',titre:'الإدارة المالية',desc:'التكاليف والإيرادات والهامش الإجمالي ونتيجة استغلال المزرعة.',html:`<div class="card"><div class="section-title"><i class="ti ti-coin"></i> الميزانية التقديرية — القمح الصلب (10 هكتار)</div><div class="info-row"><span class="info-label">بذور معتمدة</span><span class="info-value">93,600 دج</span></div><div class="info-row"><span class="info-label">أسمدة (P+N+K)</span><span class="info-value">180,000–250,000 دج</span></div><div class="info-row"><span class="info-label">منتجات نباتية</span><span class="info-value">50,000–90,000 دج</span></div><div class="info-row"><span class="info-label">أعمال ميكانيكية</span><span class="info-value">120,000–180,000 دج</span></div><div class="info-row"><span class="info-label">أيدي عاملة ومتنوعات</span><span class="info-value">60,000–100,000 دج</span></div><div class="info-row"><span class="info-label"><strong>إجمالي الأعباء / 10 هك</strong></span><span class="info-value"><strong>503,000–713,000 دج</strong></span></div><div class="info-row"><span class="info-label">الإيراد الإجمالي (30 قنطار × 5,500 دج)</span><span class="info-value">1,650,000 دج</span></div><div class="info-row"><span class="info-label" style="color:var(--green-mid);font-weight:600;">الهامش الإجمالي المقدَّر</span><span class="info-value" style="color:var(--green-mid);font-weight:600;">937,000–1,147,000 دج</span></div></div>`},
+    {id:'rotation',icon:'ti-refresh',titre:'التناوب الزراعي',desc:'التوزيع الأمثل للمحاصيل والتسلسلات الزراعية الموصى بها.',html:`<div class="card"><div class="section-title"><i class="ti ti-refresh"></i> التناوبات الموصى بها</div><div class="info-row"><span class="info-label">قمح ← بور</span><span class="badge badge-green">سنتان</span></div><div class="info-row"><span class="info-label">قمح ← حمص ← قمح</span><span class="badge badge-green">3 سنوات — مثالي</span></div><div class="info-row"><span class="info-label">طماطم ← حبوب ← بقوليات</span><span class="badge badge-teal">خضروات</span></div><div class="info-row"><span class="info-label">بطاطس ← حبوب × 3</span><span class="badge badge-amber">4 سنوات حد أدنى</span></div></div>`},
+    {id:'irrigation',icon:'ti-droplet',titre:'مخطط الري',desc:'احتياجات المياه وتقنيات الري الفعّال.',html:`<div class="card"><div class="section-title"><i class="ti ti-droplet"></i> احتياجات المياه حسب المحصول</div><div class="info-row"><span class="info-label">طماطم (حقل مكشوف)</span><span class="info-value">550–700 مم/دورة</span></div><div class="info-row"><span class="info-label">ذرة</span><span class="info-value">500–700 مم/دورة</span></div><div class="info-row"><span class="info-label">بطاطس</span><span class="info-value">450–550 مم/دورة</span></div><div class="info-row"><span class="info-label">قمح مروي</span><span class="info-value">200–350 مم/دورة</span></div><div style="margin-top:12px;background:var(--teal-light);border-radius:8px;padding:10px;font-size:12px;color:var(--teal);">💧 الري بالتنقيط: توفير 30–50% ماء مقارنة بالرش. مدعوم بـ 40–50% من الصندوق الوطني FNDA.</div></div>`},
+    {id:'fertilisation',icon:'ti-flask',titre:'مخطط التسميد',desc:'الأسمدة الموصى بها والجرعات والتقويم.',html:`<div class="card"><div class="section-title"><i class="ti ti-flask"></i> التسميد المعقلن</div><div class="info-row"><span class="info-label">القمح الصلب — إجمالي N</span><span class="info-value">100–140 وحدة N/هك</span></div><div class="info-row"><span class="info-label">الطماطم — إجمالي N</span><span class="info-value">150–200 وحدة N/هك</span></div><div class="info-row"><span class="info-label">الطماطم — K2O</span><span class="info-value">200–250 وحدة K2O/هك</span></div><div class="info-row"><span class="info-label">الذرة — إجمالي N</span><span class="info-value">160–200 وحدة N/هك</span></div><div class="info-row"><span class="info-label">سماد بلدي</span><span class="info-value">15–25 ط/هك كل 2–3 سنوات</span></div></div>`},
+    {id:'materiel',icon:'ti-tractor',titre:'الآلات والتجهيزات',desc:'الحظيرة الآلية الموصى بها والصيانة.',html:`<div class="card"><div class="section-title"><i class="ti ti-tractor"></i> الحظيرة الآلية</div><div class="info-row"><span class="info-label">جرار 4×4 (75–90 حصان)</span><span class="badge badge-green">أساسي</span></div><div class="info-row"><span class="info-label">محراث أقراص</span><span class="badge badge-green">أساسي</span></div><div class="info-row"><span class="info-label">آلة بذر الحبوب</span><span class="badge badge-green">أساسي</span></div><div class="info-row"><span class="info-label">رشاش (400–600 ل)</span><span class="badge badge-amber">موصى به</span></div><div class="info-row"><span class="info-label">نظام ري بالتنقيط</span><span class="badge badge-teal">استثمار</span></div></div>`},
+    {id:'reglementation',icon:'ti-file-certificate',titre:'التشريع والدعم',desc:'التشريع الزراعي الجزائري ودعم FNDA.',html:`<div class="card"><div class="section-title"><i class="ti ti-file-certificate"></i> الإطار التشريعي — الجزائر</div><div class="info-row"><span class="info-label">السجل الزراعي</span><span class="badge badge-red">إلزامي</span></div><div class="info-row"><span class="info-label">دعم FNDA — البذور (50%)</span><span class="badge badge-green">دعم</span></div><div class="info-row"><span class="info-label">دعم FNDA — الري (40–50%)</span><span class="badge badge-green">دعم</span></div><div class="info-row"><span class="info-label">قرض التحدي (بدر)</span><span class="badge badge-teal">قرض فلاحي</span></div></div>`}
+  ]
+};
+
+/* ================================================================
+   GLOBAL STATE
+================================================================ */
+let currentCultureId = null;
+let chatHistory = [];
+let apiKey = localStorage.getItem('agrosmart_api_key') || '';
+let forumPosts = [];
+
+/* ================================================================
+   INIT
+================================================================ */
+function init() {
+  forumPosts = TEXTS[LANG].forum_posts.map((p,i)=>({...p,id:i+1,likes:p.likes,reponses:p.reponses}));
+  setLang(LANG);
+  updatePlaceholders();
+}
+
+/* ================================================================
+   NAVIGATION
+================================================================ */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'"+id+"'")) b.classList.add('active');
+  });
+  if(id==='conseil') checkApiKey();
+}
+
+/* ================================================================
+   API KEY
+================================================================ */
+function checkApiKey() {
+  document.getElementById('apiNotice').classList.toggle('show', !apiKey);
+}
+function saveApiKey() {
+  const v = document.getElementById('apiKeyInput').value.trim();
+  if(v.startsWith('sk-ant')) {
+    apiKey = v; localStorage.setItem('agrosmart_api_key', v);
+    document.getElementById('apiNotice').classList.remove('show');
+    document.getElementById('apiKeyInput').value = '';
+  } else alert(LANG==='fr'?'Clé invalide. Elle doit commencer par sk-ant-':'المفتاح غير صالح. يجب أن يبدأ بـ sk-ant-');
+}
+
+/* ================================================================
+   CULTURES
+================================================================ */
+function renderCultures(list) {
+  list = list || CULTURES;
+  document.getElementById('cultureGrid').innerHTML = list.map(c => {
+    const d = c[LANG];
+    return `<div class="culture-card ${currentCultureId===c.id?'active':''}" onclick="showCulture('${c.id}')">
+      <span class="cult-emoji">${c.emoji}</span>
+      <div class="cult-name">${d.nom}</div>
+      <div class="cult-type">${d.type}</div>
+    </div>`;
+  }).join('');
+}
+
+function filterCultures() {
+  const q = document.getElementById('searchCulture').value.toLowerCase();
+  const f = CULTURES.filter(c => {
+    const d = c[LANG];
+    return d.nom.toLowerCase().includes(q) || d.type.toLowerCase().includes(q) || d.region.toLowerCase().includes(q);
+  });
+  renderCultures(f);
+}
+
+function showCulture(id) {
+  currentCultureId = id;
+  const c = CULTURES.find(x => x.id === id);
+  if(!c) return;
+  renderCultures();
+  const d = c[LANG];
+  const T = TEXTS[LANG];
+  const probs = PROBLEMES.filter(p => p.cultures.includes(id));
+  const hasItin = !!ITINERAIRES[id];
+  document.getElementById('cultureDetail').innerHTML = `
+    <div class="card">
+      <div class="detail-header">
+        <div class="detail-emoji">${c.emoji}</div>
+        <div style="flex:1;"><div class="detail-title">${d.nom}</div><div class="detail-subtitle">${d.type} — ${d.region}</div></div>
+        <button class="btn-ai" onclick="showPage('conseil');setTimeout(()=>{document.getElementById('chatInput').value='${LANG==='fr'?'Donnez-moi un guide complet pour cultiver '+d.nom+' en Algérie':'أعطني دليلاً كاملاً لزراعة '+d.nom+' في الجزائر'}';sendMessage();},200)">${T.aiBtn}</button>
+      </div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">${d.desc}</p>
+      <div class="mini-tabs" id="cultTabs">
+        <button class="tab-mini active" onclick="cultTab('info','${id}',this)">${T.infoTab}</button>
+        <button class="tab-mini" onclick="cultTab('maladies','${id}',this)">${T.disTab} (${probs.length})</button>
+        <button class="tab-mini" onclick="cultTab('irrigation','${id}',this)">${T.irrTab}</button>
+        <button class="tab-mini" onclick="cultTab('engrais','${id}',this)">${T.fertTab}</button>
+        ${hasItin?`<button class="tab-mini" onclick="cultTab('itin','${id}',this)">${T.itinTab}</button>`:''}
+      </div>
+      <div id="cultTabContent">${cultTabContent('info',id)}</div>
+    </div>`;
+  document.getElementById('cultureDetail').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function cultTab(tab,id,btn) {
+  document.querySelectorAll('#cultTabs .tab-mini').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('cultTabContent').innerHTML = cultTabContent(tab,id);
+}
+
+function cultTabContent(tab,id) {
+  const c = CULTURES.find(x=>x.id===id);
+  const d = c[LANG];
+  const T = TEXTS[LANG];
+  const probs = PROBLEMES.filter(p=>p.cultures.includes(id));
+  if(tab==='info') return `
+    <div class="info-row"><span class="info-label"><i class="ti ti-calendar"></i> ${T.season}</span><span class="info-value">${d.saison}</span></div>
+    <div class="info-row"><span class="info-label"><i class="ti ti-droplet"></i> ${T.water}</span><span class="info-value">${d.eau}</span></div>
+    <div class="info-row"><span class="info-label"><i class="ti ti-mountain"></i> ${T.soil}</span><span class="info-value">${d.sol}</span></div>
+    <div class="info-row"><span class="info-label"><i class="ti ti-map-pin"></i> ${T.region}</span><span class="info-value">${d.region}</span></div>`;
+  if(tab==='maladies') return probs.length ? probs.map(p=>{
+    const pd = p[LANG];
+    return `<div style="border:0.5px solid var(--border);border-radius:8px;padding:12px;margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+        <span style="font-size:20px;">${p.emoji}</span>
+        <span style="font-weight:600;font-size:13px;">${pd.nom}</span>
+        <span class="sev-dot sev-${p.severite}"></span>
+        <span class="badge badge-${p.type==='maladie'?'red':p.type==='ravageur'?'amber':'teal'}" style="font-size:10px;">${pd.type}</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-secondary);margin-bottom:6px;">${pd.sympt.substring(0,150)}...</div>
+      <div style="font-size:12px;color:var(--green);">${pd.matieres.slice(0,2).join(' · ')}</div>
+      <button class="btn-ai" style="margin-top:8px;font-size:11px;" onclick="showProbleme('${p.id}');showPage('problemes')">${T.fullBtn}</button>
+    </div>`;}).join('') : `<p style="font-size:13px;color:var(--text-secondary);padding:12px;">${T.noMaladies}</p>`;
+  if(tab==='irrigation') return `
+    <div class="info-row"><span class="info-label">${T.irr_total}</span><span class="info-value">${d.eau}</span></div>
+    <div class="info-row"><span class="info-label">${T.irr_method}</span><span class="badge badge-teal">${LANG==='fr'?'Goutte-à-goutte':'تنقيط'}</span></div>
+    <div class="info-row"><span class="info-label">${T.irr_freq}</span><span class="info-value">${LANG==='fr'?'1–2 fois/jour':'1–2 مرة/يوم'}</span></div>
+    <div class="info-row"><span class="info-label">${T.irr_crit}</span><span class="info-value">${LANG==='fr'?'Floraison et fructification':'التزهير والإثمار'}</span></div>
+    <p style="font-size:12px;color:var(--text-secondary);margin-top:10px;">${T.irr_note}</p>`;
+  if(tab==='engrais') return `
+    <div class="info-row"><span class="info-label">${T.fert_n}</span><span class="info-value">${LANG==='fr'?'100–200 u/ha':'100–200 وحدة/هك'}</span></div>
+    <div class="info-row"><span class="info-label">${T.fert_p}</span><span class="info-value">${LANG==='fr'?'60–100 u/ha':'60–100 وحدة/هك'}</span></div>
+    <div class="info-row"><span class="info-label">${T.fert_k}</span><span class="info-value">${LANG==='fr'?'80–200 u/ha':'80–200 وحدة/هك'}</span></div>
+    <div class="info-row"><span class="info-label">${T.fert_org}</span><span class="info-value">${LANG==='fr'?'15–25 t/ha':'15–25 ط/هك'}</span></div>
+    <p style="font-size:12px;color:var(--text-secondary);margin-top:10px;">${T.fert_note}</p>`;
+  if(tab==='itin') {
+    const itin = ITINERAIRES[id];
+    if(!itin) return `<p style="font-size:13px;color:var(--text-secondary);">${T.itin_not_found}</p>`;
+    const steps = itin[LANG]?.steps || itin.fr.steps;
+    return `<div class="timeline">${steps.map(s=>`
+      <div class="tl-item"><div class="tl-dot"></div>
+        <div class="tl-month">${s.mois}</div>
+        <div class="tl-title">${s.titre}</div>
+        <div class="tl-desc">${s.desc}</div>
+      </div>`).join('')}</div>`;
+  }
+  return '';
+}
+
+/* ================================================================
+   PROBLEMES
+================================================================ */
+function renderProblemes(list) {
+  list = list || PROBLEMES;
+  document.getElementById('problemeGrid').innerHTML = list.map(p=>{
+    const d = p[LANG];
+    return `<div class="problem-card" onclick="showProbleme('${p.id}')">
+      <div class="prob-icon">${p.emoji}</div>
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+        <span class="sev-dot sev-${p.severite}"></span>
+        <span class="badge badge-${p.type==='maladie'?'red':p.type==='ravageur'?'amber':'teal'}" style="font-size:10px;">${d.type}</span>
+      </div>
+      <div class="prob-title">${d.nom}</div>
+      <div class="prob-desc">${d.cultures}</div>
+    </div>`;
+  }).join('');
+}
+
+function filterProblemes(type,btn) {
+  document.querySelectorAll('#page-problemes .tab-mini').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const f = type==='all'?PROBLEMES:PROBLEMES.filter(p=>p.type===type);
+  renderProblemes(f);
+}
+
+function showProbleme(id) {
+  const p = PROBLEMES.find(x=>x.id===id);
+  if(!p) return;
+  const d = p[LANG]; const T = TEXTS[LANG];
+  document.getElementById('problemeDetail').innerHTML = `
+    <div class="card">
+      <div class="detail-header">
+        <div class="detail-emoji">${p.emoji}</div>
+        <div style="flex:1;"><div class="detail-title">${d.nom}</div><div class="detail-subtitle">${d.type} — ${d.cultures}</div></div>
+        <span class="badge badge-${p.severite==='high'?'red':p.severite==='med'?'amber':'green'}">${p.severite==='high'?T.severHigh:p.severite==='med'?T.severMed:T.severLow}</span>
+      </div>
+      <div style="font-size:13px;font-weight:600;margin-bottom:6px;">${T.sympt}</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;line-height:1.6;">${d.sympt}</p>
+      <div style="font-size:13px;font-weight:600;margin-bottom:8px;">${T.active}</div>
+      <div style="margin-bottom:14px;">${d.matieres.map(m=>`<span class="badge badge-red" style="margin:3px;">${m}</span>`).join('')}</div>
+      <div style="font-size:13px;font-weight:600;margin-bottom:8px;">${T.products}</div>
+      <div style="margin-bottom:14px;">${d.produits.map(pr=>`<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:0.5px solid var(--border);font-size:13px;"><i class="ti ti-flask" style="color:var(--green-mid);"></i> ${pr}</div>`).join('')}</div>
+      <div style="font-size:13px;font-weight:600;margin-bottom:6px;">${T.prevention}</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;line-height:1.6;">${d.prevention}</p>
+      <div class="info-row"><span class="info-label">${T.dar}</span><span class="info-value">${d.dal}</span></div>
+      <button class="btn-ai" style="margin-top:14px;" onclick="showPage('conseil');setTimeout(()=>{document.getElementById('chatInput').value='${LANG==='fr'?'Faites-moi un programme de traitement complet contre '+d.nom+', avec doses et calendrier.':'أعطني برنامج علاج كامل ضد '+d.nom+' مع الجرعات والتقويم.'}';sendMessage();},200)">${T.fullIABtn}</button>
+    </div>`;
+  document.getElementById('problemeDetail').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ================================================================
+   CONSEIL IA
+================================================================ */
+function renderQuickBtns() {
+  const container = document.getElementById('quickBtnsContainer');
+  const T = TEXTS[LANG];
+  container.innerHTML = T.quickBtns.map(b=>`<button class="quick-q-btn" onclick="quickQ('${b.q.replace(/'/g,"\\'")}')">${b.label}</button>`).join('');
+}
+
+async function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if(!msg) return;
+  if(!apiKey) { checkApiKey(); return; }
+  input.value = '';
+  addMsg('user', msg);
+  const btn = document.getElementById('sendBtn');
+  btn.disabled = true;
+  const loadId = 'load_'+Date.now();
+  addMsg('ai',`<div class="loading-dot"><div class="spinner"></div> ${LANG==='fr'?'Analyse en cours...':'جارٍ التحليل...'}</div>`,loadId);
+  try {
+    chatHistory.push({role:'user',content:msg});
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1200,system:TEXTS[LANG].sysPrompt,messages:chatHistory})
+    });
+    const data = await res.json();
+    const loadEl = document.getElementById(loadId);
+    if(loadEl) loadEl.closest('.msg').remove();
+    if(data.error) throw new Error(data.error.message);
+    const reply = data.content?.map(b=>b.text||'').join('')||'Error';
+    chatHistory.push({role:'assistant',content:reply});
+    addMsg('ai',reply);
+  } catch(e) {
+    const loadEl = document.getElementById(loadId);
+    if(loadEl) loadEl.closest('.msg').remove();
+    addMsg('ai',LANG==='fr'?`Erreur : ${e.message||'Vérifiez votre clé API.'}`:`خطأ: ${e.message||'تحقق من مفتاح API.'}`);
+  }
+  btn.disabled = false;
+}
+
+function addMsg(who,html,id) {
+  const box = document.getElementById('chatBox');
+  const fmt = typeof html==='string'?html.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>'):html;
+  const div = document.createElement('div');
+  div.className = `msg ${who==='user'?'user':''}`;
+  if(id) div.id = id;
+  div.innerHTML = who==='ai'
+    ?`<div class="msg-avatar ai"><i class="ti ti-leaf"></i></div><div class="msg-bubble">${fmt}</div>`
+    :`<div class="msg-avatar user-av"><i class="ti ti-user"></i></div><div class="msg-bubble">${fmt}</div>`;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function quickQ(q) {
+  if(!apiKey){showPage('conseil');checkApiKey();return;}
+  document.getElementById('chatInput').value = q;
+  sendMessage();
+}
+function handleEnter(e) { if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();} }
+
+/* ================================================================
+   ITINERAIRE
+================================================================ */
+function showItineraire() {
+  const sel = document.getElementById('itinSelect').value;
+  const content = document.getElementById('itinContent');
+  if(!sel){content.innerHTML='';return;}
+  const T = TEXTS[LANG];
+  const itin = ITINERAIRES[sel];
+  if(!itin){
+    content.innerHTML=`<div class="card" style="text-align:center;padding:24px;">
+      <div style="font-size:36px;margin-bottom:10px;">🤖</div>
+      <p style="font-size:14px;margin-bottom:12px;">${T.itin_not_found}</p>
+      <button class="btn-primary" onclick="showPage('conseil');setTimeout(()=>{document.getElementById('chatInput').value='${LANG==='fr'?'Donnez-moi l\'itinéraire technique complet pour la culture de '+sel+' en Algérie, mois par mois.':'أعطني الجدول التقني الكامل لزراعة '+sel+' في الجزائر، شهراً بشهر.'}';sendMessage();},200)">${T.genBtn}</button>
+    </div>`;
+    return;
+  }
+  const data = itin[LANG] || itin.fr;
+  content.innerHTML = `<div class="card">
+    <div class="detail-header">
+      <div class="detail-emoji">${CULTURES.find(c=>c.id===sel)?.emoji||'🌱'}</div>
+      <div><div class="detail-title">${T.itinTitle} — ${data.nom}</div><div class="detail-subtitle">${T.itinSub}</div></div>
+    </div>
+    <div class="timeline">${data.steps.map(s=>`
+      <div class="tl-item"><div class="tl-dot"></div>
+        <div class="tl-month">${s.mois}</div>
+        <div class="tl-title">${s.titre}</div>
+        <div class="tl-desc">${s.desc}</div>
+      </div>`).join('')}</div>
+    <button class="btn-ai" style="margin-top:14px;" onclick="showPage('conseil');setTimeout(()=>{document.getElementById('chatInput').value='${LANG==='fr'?'Donnez-moi des conseils détaillés sur l\'itinéraire technique du '+data.nom+' en Algérie.':'أعطني نصائح تفصيلية حول الجدول التقني لـ'+data.nom+' في الجزائر.'}';sendMessage();},200)">${T.deepBtn}</button>
+  </div>`;
+}
+
+/* ================================================================
+   GESTION
+================================================================ */
+function renderGestion() {
+  const data = GESTION_DATA[LANG];
+  document.getElementById('gestionGrid').innerHTML = data.map(m=>`
+    <div class="gestion-card" onclick="showGestion('${m.id}')">
+      <div class="gestion-icon"><i class="ti ${m.icon}"></i></div>
+      <div class="gestion-title">${m.titre}</div>
+      <div class="gestion-desc">${m.desc}</div>
+    </div>`).join('');
+}
+function showGestion(id) {
+  const m = GESTION_DATA[LANG].find(x=>x.id===id);
+  if(m) document.getElementById('gestionDetail').innerHTML = m.html;
+}
+
+/* ================================================================
+   FORUM
+================================================================ */
+function renderForum(list) {
+  const T = TEXTS[LANG];
+  const colorMap = {green:'var(--green-light)',amber:'var(--amber-light)',teal:'var(--teal-light)',coral:'var(--coral-light)'};
+  const textMap = {green:'var(--green)',amber:'var(--amber)',teal:'var(--teal)',coral:'var(--coral)'};
+  document.getElementById('forumPosts').innerHTML = list.map(p=>`
+    <div class="forum-post">
+      <div class="post-header">
+        <div class="post-avatar" style="background:${colorMap[p.couleur]||'var(--green-light)'};color:${textMap[p.couleur]||'var(--green)'};">${p.initiales}</div>
+        <div style="flex:1;"><div class="post-author">${p.auteur}</div><div class="post-time">${p.date}</div></div>
+        <span class="badge badge-green">${p.reponses} ${LANG==='fr'?'rép.':'رد'}</span>
+      </div>
+      <div class="post-title">${p.titre}</div>
+      <div class="post-body">${p.corps}</div>
+      <div class="post-tags">${p.tags.map(t=>`<span class="post-tag">${t}</span>`).join('')}</div>
+      <div class="post-actions">
+        <button class="post-action" onclick="likePost(${p.id},this)"><i class="ti ti-heart"></i> ${p.likes}</button>
+        <button class="post-action" onclick="replyIA(${p.id})"><i class="ti ti-robot"></i> ${T.forum_ia}</button>
+      </div>
+    </div>`).join('');
+}
+
+function filterForum(cat,btn) {
+  document.querySelectorAll('#page-forum .tab-mini').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const f = cat==='all'?forumPosts:forumPosts.filter(p=>p.cat===cat);
+  renderForum(f);
+}
+function likePost(id,btn) {
+  const p = forumPosts.find(x=>x.id===id);
+  if(p){p.likes++;btn.innerHTML=`<i class="ti ti-heart" style="color:#E24B4A;"></i> ${p.likes}`;}
+}
+function replyIA(id) {
+  const p = forumPosts.find(x=>x.id===id);
+  if(p){showPage('conseil');setTimeout(()=>{document.getElementById('chatInput').value=TEXTS[LANG].forum_prompt+p.titre+'. '+p.corps;sendMessage();},200);}
+}
+function toggleNewPost() { document.getElementById('newPostForm').classList.toggle('open'); }
+function publishPost() {
+  const titre = document.getElementById('postTitle').value.trim();
+  const corps = document.getElementById('postBody').value.trim();
+  const tags = document.getElementById('postTags').value.split(',').map(t=>t.trim()).filter(Boolean);
+  if(!titre||!corps){alert(LANG==='fr'?'Veuillez remplir titre et contenu.':'يرجى ملء العنوان والمحتوى.');return;}
+  forumPosts.unshift({id:Date.now(),auteur:LANG==='fr'?'Vous':'أنت',initiales:LANG==='fr'?'V':'أ',couleur:'teal',date:LANG==='fr'?'À l\'instant':'الآن',titre,corps,tags:tags.length?tags:[LANG==='fr'?'question':'سؤال'],likes:0,reponses:0,cat:tags[0]||'all'});
+  document.getElementById('postTitle').value='';
+  document.getElementById('postBody').value='';
+  document.getElementById('postTags').value='';
+  toggleNewPost();
+  renderForum(forumPosts);
+}
+
+/* INIT */
+init();
+</script>
+</body>
+</html>
+HTMLEOF
+echo "Done: $(wc -c < /mnt/user-data/outputs/agrosmart_bilingue.html) bytes"
+Sortie
+
+Command argument is 116_031 bytes, exceeding the 100_000-byte per-argument limit. For large content, pipe via stdin or use a file-write API instead of embedding the content inline in the command. Argument preview: 'cat > /mnt/user-data/outputs/agrosmart_bilingue.html << \'HTMLEOF\'\n<!DOCTYPE html>\n<html lang="fr" dir="ltr" id="htmlRoot">\n<head>\n<meta charset="UTF-8" />\n<meta name="viewport" content="width=device-w'
+Terminé
+Merci pour ce travail 
+Pouvez-vous m’orienter comment je pourrais créer mon application et quelles 
